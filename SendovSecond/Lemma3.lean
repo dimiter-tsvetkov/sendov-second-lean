@@ -5,8 +5,7 @@ Paper: Lemma 3. -/
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ} {g : ℝ → ℝ}
 
@@ -129,4 +128,4 @@ theorem lemma3 (H : Normalized n g) {t τ θ : ℝ} (h : Lemma2Hyp n t τ θ)
           nlinarith
     linarith
 
-end Whitney.Second
+end Sendov

@@ -5,8 +5,7 @@ import SendovSecond.Finite1
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ} {g : ℝ → ℝ}
 
@@ -259,4 +258,4 @@ theorem sum_valid {m : ℕ} (PB : ℕ → ℕ) (hP : ∀ j : ℕ, j < n → PVal
   rw [Finset.mul_sum]
   exact sumN_ge _ _ n fun j hj => termN_valid (hP j hj) H
 
-end Whitney.Second
+end Sendov

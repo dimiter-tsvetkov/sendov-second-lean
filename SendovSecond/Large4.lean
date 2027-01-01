@@ -5,8 +5,7 @@ Paper: Section 4, "Condition (c1)" and "Condition (c2)". -/
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ}
 
@@ -147,4 +146,4 @@ theorem am_facts (hn : 300 ≤ n) {m : ℕ} (hm : 1 ≤ m) (hm2 : 2*m + 1 ≤ n)
     rw [hAb]
     ring
 
-end Whitney.Second
+end Sendov

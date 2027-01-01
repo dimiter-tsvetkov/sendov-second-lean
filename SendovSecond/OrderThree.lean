@@ -5,8 +5,7 @@ Paper: Section 5. -/
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 /-- `2 |g(3/2)| ≤ 23/24` for every normalized `g` of order three (step `1/2`, nodes
 `1/2, 1, 3/2, 2`): `∫_0^{1/2} D_r g(3/2-2r) dr = (3/2) g(3/2) - (3/2) G(3/2) - (1/2) G(1/2)`,
@@ -69,4 +68,4 @@ theorem betaCert_three : BetaCert 3 betaThree where
 /-- The inequality of Theorem 1 for `n = 3`. -/
 theorem order_three : IsDiffBound 3 1 := isDiffBound_of_cert le_rfl betaCert_three
 
-end Whitney.Second
+end Sendov

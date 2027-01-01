@@ -1,26 +1,50 @@
-def Whitney.Second.interp : ℕ → (ℝ → ℝ) → Polynomial ℝ :=
+def Sendov.diff : ℕ → ℝ → (ℝ → ℝ) → ℝ → ℝ :=
+fun n h f x => ∑ j ∈ Finset.range (n + 1), (-1) ^ j * ↑(n.choose j) * f (x + ↑j * h)
+def Sendov.modulus : ℕ → (ℝ → ℝ) → Set ℝ → ENNReal :=
+fun n f I => ⨆ x, ⨆ h, ⨆ (_ : ∀ j ≤ n, x + ↑j * h ∈ I), ‖diff n h f x‖ₑ
+@modulus_eq_paper : ∀ {n : ℕ},
+  0 < n →
+    ∀ (f : ℝ → ℝ),
+      modulus n f (Set.Icc 0 1) =
+        ⨆ h,
+          ⨆ (_ : 0 < h),
+            ⨆ x,
+              ⨆ (_ : 0 ≤ x),
+                ⨆ (_ : x + ↑n * h ≤ 1), ‖∑ j ∈ Finset.range (n + 1), (-1) ^ j * ↑(n.choose j) * f (x + ↑j * h)‖ₑ
+def Sendov.supDist : (ℝ → ℝ) → (ℝ → ℝ) → Set ℝ → ENNReal :=
+fun f g I => ⨆ x ∈ I, ‖f x - g x‖ₑ
+def Sendov.interp : ℕ → (ℝ → ℝ) → Polynomial ℝ :=
 fun n f => (Lagrange.interpolate (Finset.range n) fun m => ↑m / (↑n - 1)) fun m => f (↑m / (↑n - 1))
-def Whitney.Second.IsInterpBound : ℕ → ENNReal → Prop :=
+@interp_degree : ∀ {n : ℕ}, 2 ≤ n → ∀ (f : ℝ → ℝ), (interp n f).degree < ↑n
+@interp_eval : ∀ {n m : ℕ},
+  2 ≤ n → m < n → ∀ (f : ℝ → ℝ), Polynomial.eval (↑m / (↑n - 1)) (interp n f) = f (↑m / (↑n - 1))
+def Sendov.meanPoly : ℕ → (ℝ → ℝ) → Polynomial ℝ :=
+fun n f => Polynomial.derivative (primitivePoly n f)
+@meanPoly_degree : ∀ {n : ℕ}, 0 < n → ∀ (f : ℝ → ℝ), (meanPoly n f).degree < ↑n
+@meanPoly_cell : ∀ {n : ℕ},
+  0 < n →
+    ∀ {f : ℝ → ℝ},
+      ContinuousOn f (Set.Icc 0 1) →
+        ∀ {j : ℕ},
+          j < n →
+            ∫ (t : ℝ) in ↑j / ↑n..(↑j + 1) / ↑n, Polynomial.eval t (meanPoly n f) =
+              ∫ (t : ℝ) in ↑j / ↑n..(↑j + 1) / ↑n, f t
+@meanPoly_unique : ∀ {n : ℕ},
+  0 < n →
+    ∀ {f : ℝ → ℝ},
+      ContinuousOn f (Set.Icc 0 1) →
+        ∀ {P : Polynomial ℝ},
+          P.degree < ↑n →
+            (∀ j < n,
+                ∫ (t : ℝ) in ↑j / ↑n..(↑j + 1) / ↑n, Polynomial.eval t P = ∫ (t : ℝ) in ↑j / ↑n..(↑j + 1) / ↑n, f t) →
+              P = meanPoly n f
+def Sendov.IsDiffBound : ℕ → ENNReal → Prop :=
 fun n K =>
   ∀ (f : ℝ → ℝ),
     ContinuousOn f (Set.Icc 0 1) →
-      Whitney.supDist f (fun x => Polynomial.eval x (interp n f)) (Set.Icc 0 1) ≤ K * Whitney.modulus n f (Set.Icc 0 1)
-def Whitney.Second.WPrime : ℕ → ENNReal :=
-fun n => sInf {K | IsInterpBound n K}
-def Whitney.Second.IsDiffBound : ℕ → ENNReal → Prop :=
-fun n K =>
-  ∀ (f : ℝ → ℝ),
-    ContinuousOn f (Set.Icc 0 1) →
-      Whitney.supDist (fun x => Polynomial.eval x (interp n f))
-          (fun x => Polynomial.eval x (Whitney.Kryakin.meanPoly n f)) (Set.Icc 0 1) ≤
-        K * Whitney.modulus n f (Set.Icc 0 1)
-def Whitney.Second.Theorem1 : Prop :=
+      supDist (fun x => Polynomial.eval x (interp n f)) (fun x => Polynomial.eval x (meanPoly n f)) (Set.Icc 0 1) ≤
+        K * modulus n f (Set.Icc 0 1)
+def Sendov.Theorem1 : Prop :=
 ∀ (n : ℕ), 2 ≤ n → IsLeast {K | IsDiffBound n K} 1
-def Whitney.Second.Theorem2 : Prop :=
-∀ (n : ℕ), 2 ≤ n → WPrime n ≤ 2
 theorem1 : Theorem1
-theorem2 : Theorem2
-sendov_second : ∀ (n : ℕ), 2 ≤ n → IsInterpBound n 2
-'Whitney.Second.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Whitney.Second.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Whitney.Second.sendov_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sendov.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]

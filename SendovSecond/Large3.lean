@@ -5,8 +5,7 @@ import SendovSecond.Large2
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ}
 
@@ -152,4 +151,4 @@ theorem em_le (hn : 300 ≤ n) {m : ℕ} (hm : 1 ≤ m) (hm2 : 2*m + 1 ≤ n) :
           linarith) (by linarith))
     _ = _ := by ring
 
-end Whitney.Second
+end Sendov

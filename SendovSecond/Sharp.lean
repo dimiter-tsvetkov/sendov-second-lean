@@ -2,12 +2,11 @@ import SendovSecond.OrderThree
 
 /-! # Sharpness of the constant in Theorem 1, and the reduction of Theorem 1 to certificates.
 Paper: the sharpness of the constant
-(the exponential example `f_ε(x) = e^{-x/ε}`, the library's `spike`). -/
+(the exponential example `f_ε(x) = e^{-x/ε}`, `spike`). -/
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 /-- No factor smaller than one is admissible in Theorem 1, for any `n ≥ 2`. -/
 theorem one_le_of_isDiffBound {n : ℕ} (hn : 2 ≤ n) {K : ENNReal} (hK : IsDiffBound n K) :
@@ -52,4 +51,4 @@ theorem theorem1_of_certs (h : ∀ n : ℕ, 4 ≤ n → ∃ β : ℕ → ℝ, Be
   · obtain ⟨β, hβ⟩ := h n h4
     exact isDiffBound_of_cert (by omega) hβ
 
-end Whitney.Second
+end Sendov

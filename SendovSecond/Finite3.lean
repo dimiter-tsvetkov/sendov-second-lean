@@ -3,12 +3,11 @@ import SendovSecond.Finite2
 /-! # The finite computation, part 3: bounds of `|p_j|` for `m ≤ N/2` (orders 26 to 299).
 Instead of the exponentials of Section 5 (iii):
 `∏_{l=j+1}^{n-j} (1-u/l) ≤ 1/(1+u(H_{n-j}-H_j))` and the chord bound
-`∏_{l=n-j+1}^{j} (1+u/l) ≤ 1 + (2j-n)u/(n-j+1)` (library `block_chord`). -/
+`∏_{l=n-j+1}^{j} (1+u/l) ≤ 1 + (2j-n)u/(n-j+1)` (`block_chord`). -/
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ} {g : ℝ → ℝ}
 
@@ -245,4 +244,4 @@ theorem pbN_valid {m j : ℕ} (hm : 1 ≤ m) (hm2 : 2*m + 1 ≤ n) (hj : j < n) 
     push_cast [hcDD]
     linarith
 
-end Whitney.Second
+end Sendov

@@ -14,17 +14,48 @@ values of the `n`th differences of `f`, `L_n[f]` is the polynomial of degree at 
 values of `f` at the points `m/(n-1)`, and `M_n[f]` is the polynomial of degree at most `n-1` with
 the integrals of `f` over the intervals `[(j-1)/n, j/n]`.
 
-| Name in Lean | Statement |
-|---|---|
-| `theorem1` | `‖L_n[f] - M_n[f]‖ ≤ ω_n(f)` for every `n ≥ 2`, and `1` is the best constant |
-| `theorem2` | `W'_n ≤ 2` for every `n ≥ 2`, where `W'_n` is Whitney's interpolation constant |
-| `sendov_second` | `‖f - L_n[f]‖ ≤ 2 ω_n(f)` for every `n ≥ 2` |
+| Name in Lean | Statement | Rests on |
+|---|---|---|
+| `theorem1` | `‖L_n[f] - M_n[f]‖ ≤ ω_n(f)` for every `n ≥ 2`, and `1` is the best constant | Mathlib only |
+| `theorem2` | `W'_n ≤ 2` for every `n ≥ 2`, where `W'_n` is Whitney's interpolation constant | Theorem 1 and (1.1) |
+| `sendov_second` | `‖f - L_n[f]‖ ≤ 2 ω_n(f)` for every `n ≥ 2` | Theorem 1 and (1.1) |
 
-The definitions and the statements are in [`SendovSecond/Statement.lean`](SendovSecond/Statement.lean),
-the final theorems in [`SendovSecond/Main.lean`](SendovSecond/Main.lean).
+Inequality (1.1) is `‖f - M_n[f]‖ ≤ ω_n(f)`. It was conjectured by Yu. V. Kryakin and proved by
+A. Solyanik ([doi:10.5281/zenodo.25723588](https://doi.org/10.5281/zenodo.25723588)). Its formal proof
+is taken from his library [whitney-lean](https://github.com/alexeysolyanik/whitney-lean), version
+0.2.0. Only the folder [`theorem2`](theorem2) uses this library.
+
 Theorem 3 of the paper, the asymptotics of `W'_n - 1`, is not formalized.
 
+## The definitions
+
+They are in [`Differences`](SendovSecond/Differences.lean),
+[`MeanInterpolation`](SendovSecond/MeanInterpolation.lean) and
+[`Statement`](SendovSecond/Statement.lean). Some theorems show that they are the notions of the paper.
+
+- `modulus_eq_paper`: the modulus is the supremum over `h > 0` and `0 ≤ x < x + nh ≤ 1`
+- `interp_degree` and `interp_eval`: the degree and the values of `L_n[f]`
+- `meanPoly_degree`, `meanPoly_cell` and `meanPoly_unique`: `M_n[f]` has the right degree and
+  integrals and is the only such polynomial
+
+In the folder `theorem2` it is proved that the definitions agree with those of `whitney-lean`.
+
 ## How to check
+
+### Without installing anything
+
+GitHub can run the check on its own servers. Fork this repository, open the tab **Actions** of your
+copy, enable the workflows, choose **Lean check** and press **Run workflow**. A green mark means that
+Lean has accepted the proofs and that the statements and the axioms are exactly those in the files
+`audit-output.txt`. The results for this repository are in its own tab **Actions**.
+
+The notebook [`check_in_colab.ipynb`](check_in_colab.ipynb) does the same in Google Colab.
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dimiter-tsvetkov/sendov-second-lean/blob/main/check_in_colab.ipynb)
+
+Choose **Runtime → Run all** and leave the page open.
+
+### On your computer
 
 With [elan](https://github.com/leanprover/elan) installed, run in this folder
 
@@ -34,46 +65,40 @@ lake build
 lake env lean Audit.lean
 ```
 
-The first command downloads the compiled Mathlib. The second one also builds the library
-`whitney-lean` and takes an hour or more on two cores. The last one prints the definitions, the
-statements and the axioms, as in [`audit-output.txt`](audit-output.txt). The proof uses only the three standard axioms `propext`,
-`Classical.choice` and `Quot.sound`. There is no `sorry` and no `native_decide`.
+This checks Theorem 1 and takes about half an hour on two cores. For Theorem 2 run then
 
-### Without installing anything
+```
+cd theorem2
+./check.sh
+lake env lean Audit.lean
+```
 
-GitHub can run the same check on its own servers. Fork this repository, open the tab **Actions** of
-your copy, enable the workflows, choose **Lean check** and press **Run workflow**. A green mark means
-that Lean has accepted the whole proof and that the statements and the axioms are exactly those in
-`audit-output.txt`. The results for this repository are in its own tab **Actions**.
-
-The notebook [`check_in_colab.ipynb`](check_in_colab.ipynb) does the same in Google Colab.
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dimiter-tsvetkov/sendov-second-lean/blob/main/check_in_colab.ipynb)
-
-Choose **Runtime → Run all** and leave the page open.
+Here the library `whitney-lean` is built too, which needs about 12 GB of memory. The proofs use only the three standard axioms
+`propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` and no `native_decide`.
 
 ## Structure
 
 | Files | Content |
 |---|---|
-| `Statement` | definitions, statements, Theorem 1 and (1.1) give Theorem 2 |
+| `Differences` | differences, the modulus, the uniform distance |
+| `Products` | products, binomial coefficients, harmonic numbers |
+| `Means` | functions with zero means, averages of differences |
+| `MeanInterpolation` | the polynomial `M_n[f]`, passage from `[0,1]` to `[0,n]` |
+| `Statement` | the polynomial `L_n[f]`, the two theorems as statements |
 | `OrderTwo`, `OrderThree` | the orders 2 and 3 |
 | `Lemma1c`, `Lemma2`, `Lemma3`, `Lemma4`, `Bridges` | the lemmas of Sections 2 and 3 |
 | `Sharp` | the constant `1` in Theorem 1 cannot be replaced by a smaller one |
 | `Finite1` to `Finite5`, `FiniteRun` | the orders 4 to 299 |
 | `Large1` to `Large9` | the orders `n ≥ 300` |
-| `Main` | the final theorems |
+| `Theorem1` | Theorem 1, and Theorem 2 under the assumption (1.1) |
+| `theorem2/SendovTheorem2` | Theorem 2 |
 
 The proof follows the paper. For `n ≥ 4` some numerical estimates of Sections 4 and 5 are replaced
 by simpler ones, and the comments in the files say where.
 
-## What is used
-
-The project uses [Mathlib](https://github.com/leanprover-community/mathlib4) and the library
-[whitney-lean](https://github.com/alexeysolyanik/whitney-lean) by A. Solyanik, version 0.2.0
-(Apache License 2.0). The definitions of the modulus and of `M_n[f]` and the inequality
-`‖f - M_n[f]‖ ≤ ω_n(f)`, conjectured by Yu. V. Kryakin and proved by A. Solyanik
-([doi:10.5281/zenodo.25723588](https://doi.org/10.5281/zenodo.25723588)), are taken from that library.
+The first version of this project used `whitney-lean` for the auxiliary facts as well. They are now
+proved here, in the files `Differences`, `Products`, `Means` and `MeanInterpolation`. Some of these
+definitions and statements keep the form that they have in `whitney-lean`.
 
 The formal proof was written with the system Claude (Anthropic).
 

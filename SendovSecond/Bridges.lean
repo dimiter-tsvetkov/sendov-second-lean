@@ -5,8 +5,7 @@ Paper: Lemma 1(a) and the use of Lemma 2. -/
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ} {g : ℝ → ℝ}
 
@@ -72,4 +71,4 @@ theorem prim_eq_nodal_mul_avg (hn : 0 < n) (H : ZeroMeans n g) {t : ℝ}
   simp only [e] at h
   exact h
 
-end Whitney.Second
+end Sendov

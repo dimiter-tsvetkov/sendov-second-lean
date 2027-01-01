@@ -6,8 +6,7 @@ import SendovSecond.Large7
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ}
 
@@ -195,4 +194,4 @@ theorem harm_quad : ∀ n : ℕ, 300 ≤ n →
     push_cast
     nlinarith
 
-end Whitney.Second
+end Sendov

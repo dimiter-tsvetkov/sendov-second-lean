@@ -3,12 +3,11 @@ import SendovSecond.Lemma1c
 /-! # Lemma 2: (first) and (rec) for real `τ`.
 Paper: Lemma 2.
 The derivative identity for `Ψ` in the paper is used here in integrated form
-(`adjacent_identity_real`, the library's `adjacent_identity` with a real index). -/
+(`adjacent_identity_real`). -/
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ} {g : ℝ → ℝ}
 
@@ -73,7 +72,7 @@ theorem avg_abs_le {t τ θ : ℝ} (H : Normalized n g) (G : FitsR n t τ θ) :
   have h := avg_step H G le_rfl G.nonneg le_rfl
   simpa [avg] using h
 
-/-- The library's `adjacent_identity` with a real index `τ` in place of an integer. -/
+/-- The identity for neighbouring differences with a real index `τ` in place of an integer. -/
 theorem adjacent_identity_real (H : ZeroMeans n g) {τ z a : ℝ} (hz : 0 ≤ z) (ha : 0 < a)
     (he : z+(n+1)*a ≤ n) (hp : z+(τ+1)*a ∈ Set.Icc (0:ℝ) n) :
     ((n:ℝ)-τ)*meanDifference n g (z+(τ+1)*a) 0 (z+a) a +
@@ -255,4 +254,4 @@ theorem lemma2 (H : Normalized n g) {t τ θ : ℝ} (h : Lemma2Hyp n t τ θ) :
           rstep t τ (i+1) :=
   ⟨lemma2_first H h, fun i hi => ⟨(lemma2_rec H h i).1, (lemma2_rec H h i).2 hi.le⟩⟩
 
-end Whitney.Second
+end Sendov

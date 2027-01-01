@@ -1,12 +1,12 @@
 name: Lean check
+# Runs only when somebody presses the button "Run workflow" in the tab Actions.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  check:
+  theorem1:
+    name: Theorem 1 (Mathlib only)
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -17,9 +17,31 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Download the compiled Mathlib
         run: lake exe cache get
-      - name: Check the whole proof
+      - name: Check Theorem 1
         run: lake build
-      - name: Statements and axioms
+      - name: Statement and axioms
+        run: |
+          set -o pipefail
+          lake env lean Audit.lean | tee audit-now.txt
+          diff audit-now.txt audit-output.txt
+  theorem2:
+    name: Theorem 2 (with inequality (1.1))
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        working-directory: theorem2
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download the compiled Mathlib
+        run: lake exe cache get
+      - name: Check Theorem 2
+        run: ./check.sh
+      - name: Statement and axioms
         run: |
           set -o pipefail
           lake env lean Audit.lean | tee audit-now.txt

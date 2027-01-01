@@ -6,7 +6,7 @@ Generated; every check is `decide +kernel` on natural numbers
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
+namespace Sendov
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
@@ -628,4 +628,4 @@ theorem theorem1_of_large (h : ∀ n : ℕ, 300 ≤ n → ∃ β : ℕ → ℝ, 
     · exact cert_4_299 n hn (by omega)
     · exact h n h3
 
-end Whitney.Second
+end Sendov

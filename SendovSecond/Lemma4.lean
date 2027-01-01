@@ -5,8 +5,7 @@ Paper: Lemma 4. -/
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 /-! ## The Lagrange basis at the integers `0,…,N` -/
 
@@ -667,4 +666,4 @@ theorem isDiffBound_of_cert {n : ℕ} (hn : 3 ≤ n) {β : ℕ → ℝ} (hβ : B
     _ ≤ M * 1 := mul_le_mul_of_nonneg_left h4 h0.le
     _ = M := mul_one M
 
-end Whitney.Second
+end Sendov

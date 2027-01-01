@@ -5,8 +5,7 @@ Paper: Section 4, "The sum of e_m". -/
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ}
 
@@ -178,4 +177,4 @@ theorem Rj_high_sum {k : ℕ} (hk : k < n) :
   rw [hc]
   ring
 
-end Whitney.Second
+end Sendov

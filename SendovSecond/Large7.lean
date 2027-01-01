@@ -6,8 +6,7 @@ weight `2`, and no decay near the right end is used. -/
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ}
 
@@ -189,4 +188,4 @@ theorem WR_sum (hn : 300 ≤ n) :
   have e3 : n - l - 1 = n - l - 1 := rfl
   nlinarith [p0, p1, p2, p3]
 
-end Whitney.Second
+end Sendov

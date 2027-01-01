@@ -7,8 +7,7 @@ As in Section 5 (i): the exact value of `C(n,j)|Q(z_j)|`
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ} {g : ℝ → ℝ}
 
@@ -234,4 +233,4 @@ theorem cert_small (hn : 4 ≤ n) (hc : checks n (betaS n) = true) :
     BetaCert n (fun m => (betaS n m : ℝ) / SC) :=
   cert_of_valid hn (betaS n) (by simp [betaS]) (fun _ hm hm' => betaS_valid hn hm hm') hc
 
-end Whitney.Second
+end Sendov

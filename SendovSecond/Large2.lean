@@ -5,8 +5,7 @@ import SendovSecond.Large1
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ} {g : ℝ → ℝ}
 
@@ -125,4 +124,4 @@ theorem betaA_bound (hn : 300 ≤ n) (H : Normalized n g) {m : ℕ} (hm : 1 ≤ 
     rw [Nat.choose_symm (by omega)] at h1
     simpa using h1
 
-end Whitney.Second
+end Sendov

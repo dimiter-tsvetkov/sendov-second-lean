@@ -6,8 +6,7 @@ upper bounds are rounded up (`cd`), lower bounds down (`/`).  Paper: Section 5. 
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ} {g : ℝ → ℝ}
 
@@ -158,4 +157,4 @@ theorem recG_sound (H : Normalized n g) {t τ θ : ℝ} (h : Lemma2Hyp n t τ θ
     rw [expand] at hstep
     linarith
 
-end Whitney.Second
+end Sendov

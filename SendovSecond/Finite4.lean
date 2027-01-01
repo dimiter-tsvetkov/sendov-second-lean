@@ -5,8 +5,7 @@ import SendovSecond.Finite3
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ} {g : ℝ → ℝ}
 
@@ -237,4 +236,4 @@ theorem cert_large (hn : 4 ≤ n) (hc : checks n (betaL n) = true) :
     BetaCert n (fun m => (betaL n m : ℝ) / SC) :=
   cert_of_valid hn (betaL n) (by simp [betaL]) (fun _ hm hm' => betaL_valid hn hm hm') hc
 
-end Whitney.Second
+end Sendov

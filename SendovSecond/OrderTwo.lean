@@ -4,8 +4,7 @@ import SendovSecond.Statement
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 /-- Interpolation does not change polynomials of degree less than `n`. -/
 theorem interp_poly {n : ℕ} (hn : 2 ≤ n) {P : ℝ[X]} (hP : P.degree < n) :
@@ -17,7 +16,7 @@ theorem interp_poly {n : ℕ} (hn : 2 ≤ n) {P : ℝ[X]} (hP : P.degree < n) :
 theorem interp_residual {n : ℕ} (hn : 2 ≤ n) (f : ℝ → ℝ) (x : ℝ) :
     (interp n f).eval x - (meanPoly n f).eval x = (interp n (residual n f)).eval x := by
   have hs : interp n (residual n f) = interp n f - interp n (fun x => (meanPoly n f).eval x) := by
-    unfold interp Kryakin.residual
+    unfold interp residual
     rw [← map_sub]
     rfl
   rw [hs, interp_poly hn (meanPoly_degree (by omega) f), eval_sub]
@@ -66,4 +65,4 @@ theorem order_two : IsDiffBound 2 1 := by
   rw [abs_le]
   constructor <;> nlinarith
 
-end Whitney.Second
+end Sendov

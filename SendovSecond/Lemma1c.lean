@@ -1,4 +1,3 @@
-import Kryakin.Inside
 import SendovSecond.OrderTwo
 
 /-! # Lemma 1(c): formula (gm).
@@ -6,8 +5,7 @@ Paper: Lemma 1(c). -/
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 /-- `∫_0^θ D_r g(t - τ r) dr`: the integral over the step of the `n`th differences in which the
 point `t` has the (real) index `τ`.  This is the integral in (first) and (rec) of Lemma 2. -/
@@ -52,7 +50,7 @@ theorem avg_eq_meanDifference (H : ZeroMeans n g) {t τ θ : ℝ} (hθ : θ ≠ 
     mul_zero, mul_one, smul_eq_mul, mul_inv_cancel_left₀ hθ]
   rfl
 
-/-- For an integer index the integral is the library's `fixed`, times the step. -/
+/-- For an integer index the integral is `fixed`, times the step. -/
 theorem avg_eq_fixed (H : ZeroMeans n g) {j : ℕ} {p h : ℝ} (G : Fits n j p h) :
     avg n g p j h = h * fixed n g j p h :=
   avg_eq_meanDifference H G.pos.ne' G.mem (progression_mem G.left G.pos.le G.right)
@@ -152,4 +150,4 @@ theorem lemma1c {m : ℕ} (H : Normalized n g) (hm : 1 ≤ m) (hm' : m + 2 ≤ n
   rw [sub_nonneg, div_le_one hn0]
   linarith
 
-end Whitney.Second
+end Sendov

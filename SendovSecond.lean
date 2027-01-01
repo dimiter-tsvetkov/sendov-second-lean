@@ -1,3 +1,7 @@
+import SendovSecond.Differences
+import SendovSecond.Products
+import SendovSecond.Means
+import SendovSecond.MeanInterpolation
 import SendovSecond.Statement
 import SendovSecond.OrderTwo
 import SendovSecond.Lemma1c
@@ -22,4 +26,4 @@ import SendovSecond.Large6
 import SendovSecond.Large7
 import SendovSecond.Large8
 import SendovSecond.Large9
-import SendovSecond.Main
+import SendovSecond.Theorem1

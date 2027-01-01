@@ -1,15 +1,14 @@
 name = "sendov-second"
-version = "1.0.0"
+version = "2.0.0"
 defaultTargets = ["SendovSecond"]
 # The sources are ordinary files, not modules of the new module system.
 allowNonModules = true
 
-# Definitions of the modulus and of the mean interpolation, and inequality (1.1),
-# by A. Solyanik (Apache License 2.0). Mathlib comes with it.
 [[require]]
-name = "whitney-lean"
-git = "https://github.com/alexeysolyanik/whitney-lean"
-rev = "11c6bae4a32bd548086ea5dc5f950afeab0c518d"
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
 
+# Theorem 1. It rests on Mathlib only.
 [[lean_lib]]
 name = "SendovSecond"

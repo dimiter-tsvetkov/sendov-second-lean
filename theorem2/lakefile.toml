@@ -1,0 +1,19 @@
+name = "sendov-theorem2"
+version = "2.0.0"
+defaultTargets = ["SendovTheorem2"]
+packagesDir = "../.lake/packages"
+allowNonModules = true
+
+[[require]]
+name = "sendov-second"
+path = ".."
+
+# Inequality (1.1), by A. Solyanik (Apache License 2.0).
+[[require]]
+name = "whitney-lean"
+git = "https://github.com/alexeysolyanik/whitney-lean"
+rev = "11c6bae4a32bd548086ea5dc5f950afeab0c518d"
+
+# Theorem 2, Sendov's second conjecture.
+[[lean_lib]]
+name = "SendovTheorem2"

@@ -7,8 +7,7 @@ the constant `9/n` in both places. -/
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ} {g : ℝ → ℝ}
 
@@ -223,4 +222,4 @@ theorem pM_le (hn : 300 ≤ n) (H : Normalized n g) {m j : ℕ} (hm : 1 ≤ m) (
       _ ≤ u * (1 + (2*(j:ℝ) - n)/((n:ℝ)+1)) := mul_le_mul_of_nonneg_left (by linarith) hu0
       _ = _ := mul_comm _ _
 
-end Whitney.Second
+end Sendov

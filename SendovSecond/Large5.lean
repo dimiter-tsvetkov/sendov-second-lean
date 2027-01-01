@@ -5,8 +5,7 @@ import SendovSecond.Large4
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ}
 
@@ -252,4 +251,4 @@ theorem cert_of_scalars (hn : 300 ≤ n) (h : LargeScalars n) : BetaCert n (beta
     refine le_trans ?_ h.c2
     exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hb hN.le) hX
 
-end Whitney.Second
+end Sendov

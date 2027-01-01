@@ -5,8 +5,7 @@ import SendovSecond.Large8
 
 open Finset Set Polynomial
 open scoped ENNReal
-namespace Whitney.Second
-open Kryakin
+namespace Sendov
 
 variable {n : ℕ}
 
@@ -228,4 +227,4 @@ theorem largeScalars (hn : 300 ≤ n) : LargeScalars n := by
 theorem cert_ge_300 (n : ℕ) (hn : 300 ≤ n) : ∃ β : ℕ → ℝ, BetaCert n β :=
   ⟨betaA n, cert_of_scalars hn (largeScalars hn)⟩
 
-end Whitney.Second
+end Sendov

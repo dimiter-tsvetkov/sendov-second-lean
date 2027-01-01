@@ -23,7 +23,8 @@ the integrals of `f` over the intervals `[(j-1)/n, j/n]`.
 Inequality (1.1) is `‖f - M_n[f]‖ ≤ ω_n(f)`. It was conjectured by Yu. V. Kryakin and proved by
 A. Solyanik ([doi:10.5281/zenodo.25723588](https://doi.org/10.5281/zenodo.25723588)). Its formal proof
 is taken from his library [whitney-lean](https://github.com/alexeysolyanik/whitney-lean), version
-0.2.0, which is used only in the folder [`theorem2`](theorem2). The form of some auxiliary definitions
+0.2.0. An unchanged copy is in the folder [`theorem2/whitney-lean`](theorem2/whitney-lean), so that the
+check does not depend on another repository. It is used only for Theorem 2. The form of some auxiliary definitions
 and statements follows the same library.
 
 Theorem 3 of the paper, the asymptotics of `W'_n - 1`, is not formalized.
@@ -98,6 +99,7 @@ This takes half an hour or more and needs a computer with 16 GB of memory. The p
 | `Large1` to `Large9` | the orders `n ≥ 300` |
 | `Theorem1` | Theorem 1, and Theorem 2 under the assumption (1.1) |
 | `theorem2/SendovTheorem2` | Theorem 2 |
+| `theorem2/whitney-lean` | inequality (1.1), copy of the library whitney-lean 0.2.0 |
 | `Explicit`, `Challenge`, `Solution`, `comparator.json` | Theorem 1 in the notions of Mathlib, for Comparator |
 | `theorem2/Challenge2`, `theorem2/Solution2` | the same for Sendov's second conjecture |
 

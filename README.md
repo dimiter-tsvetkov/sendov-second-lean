@@ -73,7 +73,8 @@ cd theorem2
 lake env lean Audit.lean
 ```
 
-Here the library `whitney-lean` is built too, which needs about 12 GB of memory. The proofs use only the three standard axioms
+Here the library `whitney-lean` is built too, which takes half an hour or more and needs
+a computer with 16 GB of memory. The proofs use only the three standard axioms
 `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` and no `native_decide`.
 
 ## Structure

@@ -5,6 +5,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=2.4cm]{geometry}
 \usepackage{booktabs}
+\usepackage[colorlinks,allcolors=black,urlcolor=blue]{hyperref}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
@@ -27,7 +28,7 @@
 \maketitle
 
 \begin{quotation}\small
-In the paper~\T{} Sendov's second conjecture $\|f-\cL_n[f]\|\le2\,\omega_n(f)$ is obtained from Theorem~1 and inequality~(1.1). Here we give another proof, which uses Theorem~1 and its proof but not inequality~(1.1). This is the proof formalized in Lean in the project \texttt{sendov-second-lean}.
+In the paper~\T{} Sendov's second conjecture $\|f-\cL_n[f]\|\le2\,\omega_n(f)$ is obtained from Theorem~1 and inequality~(1.1). Here we give another proof, which uses Theorem~1 and its proof but not inequality~(1.1). This is the proof formalized in Lean, see\\ \url{https://github.com/dimiter-tsvetkov/sendov-second-lean}
 \end{quotation}
 
 \section{The result and the scheme of the proof}
@@ -70,8 +71,8 @@ $n$&near the ends&inner part\\
 $2$&identity \eqref{n2}&---\\
 $3$&identities \eqref{F1}, \eqref{F2}, \eqref{F3}&---\\
 $4$&identity \eqref{C4} for $x\le\frac15$, Proposition~\ref{P1} for $\frac1{10}\le x\le1$&Lemma~\ref{LG}\\
-$5\le n\le8$&Proposition~\ref{P1}, $B_n$ evaluated exactly&Lemma~\ref{LG}\\
-$9\le n\le14$&Proposition~\ref{P1}, closed bound~\eqref{crude} evaluated exactly&Lemma~\ref{LG}\\
+$5\le n\le8$&Proposition~\ref{P1}, $B_n$ bounded with rational numbers&Lemma~\ref{LG}\\
+$9\le n\le14$&Proposition~\ref{P1}, \eqref{crude} bounded with rational numbers&Lemma~\ref{LG}\\
 $n\ge15$&Proposition~\ref{P1}, analytic bound~\eqref{large}&Lemma~\ref{LG}\\
 \bottomrule
 \end{tabular}
@@ -114,7 +115,7 @@ Then for every normalized $g$
 \end{equation}
 and the function $\lambda_0(v)=p(v)-vp'(v)$ is nonincreasing on $[0,1]$, $\lambda_0(0)=1$.
 
-\smallskip Indeed, in the proof of Lemma~4 of~\T{} the polynomial $\cL[g]$ is written as $p(v)g(0)$ plus the terms with $m\ge1$, and the sum of the moduli of these terms is estimated by $v\sum_{m=1}^N\frac{\beta_m}mq_m(v)=-vp'(v)-v\sum_{m=1}^N\frac{1-\beta_m}mq_m(v)\le-vp'(v)$; the last step is Abel's transformation and condition~(3.1) of~\T, which holds for the numbers $\beta_m$ of Sections~4 and~5 of~\T{} for every $n\ge3$. Finally $(p-vp')'=-vp''\le0$ on $[0,1]$.
+\smallskip Indeed, in the proof of Lemma~4 of~\T{} the polynomial $\cL[g]$ is written as $p(v)g(0)$ plus the terms with $m\ge1$, and the sum of the moduli of these terms is estimated by $v\sum_{m=1}^N\frac{\beta_m}mq_m(v)=-vp'(v)-v\sum_{m=1}^N\frac{1-\beta_m}mq_m(v)\le-vp'(v)$, where $q_m(v)=\prod_{l\ne m}(1-\frac vl)$, $1\le l\le N$; the last step is Abel's transformation and condition~(3.1) of~\T, which holds for the numbers $\beta_m$ of Sections~4 and~5 of~\T{} for every $n\ge3$. Finally $(p-vp')'=-vp''\le0$ on $[0,1]$.
 
 \smallskip For a \emph{grid} $z_i=z_0+ih$, $0\le i\le n$, with $h>0$, $z_0\ge0$ and $z_n\le n$, and for $0\le j\le n$ we put
 \begin{equation}\label{Aj}
@@ -328,7 +329,7 @@ For $n\ge4$ we have $\displaystyle C_n:=\sum_{j\ne m}w_j\le1+\frac{H_n}n$.
 \end{lemmaL}
 
 \begin{proof}
-Let $J=\lceil\frac n2\rceil-1$ be the largest integer less than $\frac n2$. For $1\le j\le J$ we have $j<m\le n-j$, so $|c_j|+|c_{n-j}|=\frac1j-\frac1{n-j}$, and $\alpha_{n-j}=\alpha_j$. The remaining indices are $j=n$ and, for even $n$, $j=\frac n2$. Since $\alpha_n=\alpha_{n/2}=1$,
+Let $J=\lceil\frac n2\rceil-1$ be the largest integer less than $\frac n2$. For $1\le j\le J$ we have $j<m\le n-j$, so $|c_j|+|c_{n-j}|=\frac1j-\frac1{n-j}$, and $\alpha_{n-j}=\alpha_j$. (For $j=J$ we have $n-j=m$, the term with $c_{n-j}$ is absent and $|c_j|=\frac1j-\frac1{n-j}$.) The remaining indices are $j=n$ and, for even $n$, $j=\frac n2$. Since $\alpha_n=\alpha_{n/2}=1$,
 \[
 C_n=\sum_{j=1}^J\alpha_j\Bigl(\frac1j-\frac1{n-j}\Bigr)+E_n,\qquad E_n=\Bigl(\frac1m-\frac1n\Bigr)+\Bigl[\frac2n-\frac1m\Bigr]_{n\text{ even}} .
 \]
@@ -367,7 +368,7 @@ As $n$ increases, $H_n$ increases, $\frac1m$ does not increase and $\frac{H_n}n$
 \[
 B_n=\frac{\alpha_1}n+\sum_{j\ne m}w_j\Bigl(2K_j(\tau_j)+\int_0^1V_j-V_j(1)\Bigr),
 \]
-where $K_j$ and $\tau_j$ correspond to $V_j$. For each $j$ we take rational numbers $a_j\le b_j$ with $f_j(a_j)\ge0\ge f_j(b_j)$ and use Lemma~\ref{LE}(b); if $f_j(1)\ge0$, then $K_j(\tau_j)=V_j(1)$. All quantities are values of polynomials with rational coefficients at rational points. The resulting upper bounds are in the second row of Table~\ref{tabB}; the largest is $0.9414$ for $n=5$. For $5\le n\le8$ the numbers $a_j$, $b_j$ with denominator $1024$ are in Table~\ref{tabT}.
+where $f_j=2V_j+uV_j'$, and $K_j$ and $\tau_j$ correspond to $V_j$. For each $j$ we take rational numbers $a_j\le b_j$ with $f_j(a_j)\ge0\ge f_j(b_j)$ and use Lemma~\ref{LE}(b); if $f_j(1)\ge0$, then $K_j(\tau_j)=V_j(1)$. All quantities are values of polynomials with rational coefficients at rational points. The resulting upper bounds are in the second row of Table~\ref{tabB}; the largest is $0.9414$ for $n=5$. For $5\le n\le8$ the numbers $a_j$, $b_j$ with denominator $1024$ are in Table~\ref{tabT}.
 
 For $9\le n\le14$ the inequality $B_n<1$ also follows without the polynomials $V_j$: the right-hand side of~\eqref{crude} is a rational expression in the rational numbers $\alpha_j$ and $H_n$, apart from the factor $1+\frac2e<1.735759$, and its values are in the third row of Table~\ref{tabB}; the largest is $0.9851$ for $n=9$. Thus the kernels have to be integrated only for $n=5,6,7,8$.
 \end{proof}
@@ -486,7 +487,7 @@ If $\frac14\le x_0<\frac12$, then~\eqref{mid} gives $M\le1$. If $\frac16<x_0<\fr
 \end{equation}
 The sum of the moduli of the multipliers on the left is $67$, and on the right the coefficients of the points other than $0$ and $x$ have the sum of moduli $53$. All points $kx$, $0\le k\le20$, lie in $[0,1]$. If $0<x_0\le\frac1{20}$, then~\eqref{C4} with $x=x_0$ and $e(0)=0$ gives $87M\le67+53M$, that is, $M\le\frac{67}{34}<1.971$.
 
-Let $\frac1{20}<x_0\le\frac14$. In the scale of $[0,n]$ the point is $x=4x_0\in[\frac1{10},1]$, and $v=\frac34x\ge\frac3{40}$. By~\eqref{P1b} and the monotonicity of $\lambda_0$ and $B_4(\cdot)$
+Let $\frac1{20}<x_0\le\frac14$. In the scale of $[0,n]$ the point is $x=4x_0\in(\frac15,1]$, so that $x\ge\frac1{10}$ and $v=\frac34x\ge\frac3{40}$. By~\eqref{P1b} and the monotonicity of $\lambda_0$ and $B_4(\cdot)$
 \[
 M\le\lambda_0\bigl(\tfrac3{40}\bigr)+B_4\bigl(\tfrac1{10}\bigr)=\frac{63649}{64000}+B_4\bigl(\tfrac1{10}\bigr)<0.9946+0.9511<1.946 .
 \]
@@ -498,10 +499,10 @@ Finally let $\frac14\le x_0\le\frac12$. In the scale of $[0,n]$ the point lies i
 
 \emph{Sources.} The reconstruction formula~\eqref{K89} is due to Kryakin~\cite{K1}. The numbers $\alpha_j$, the formula~\eqref{rec} with a central index, the function $B_n(x)$, Lemma~\ref{LF} and the estimate of Lemma~\ref{LG} were found by Solyanik~\cite{So1,So4}. The idea of keeping the term with $g(0)$ at the end point goes back to a note of Kryakin linked in~\cite{KB}. Lemma~\ref{LD} and the cancellation in~\eqref{P1b} are used by Solyanik in~\cite{So5,So6}, where better bounds for $W_n'$ are obtained. Here the Lagrange sum is estimated by the exact inequality~\eqref{split} from the proof of Theorem~1 of~\T, so that the first cell needs only $B_n<1$. The orders $2$ and $3$ were settled by Whitney~\cite{W} and the order $4$ by Danilenko~\cite{D}.
 
-\emph{In Lean.} All numerical statements are verified in Lean with exact rational numbers. There Proposition~\ref{P2} is evaluated exactly for $5\le n\le21$ and proved analytically for $n\ge22$, and Lemma~\ref{LF} is used in the weaker form $1+2H_n/n$.
+\emph{In Lean.} The formal proof gives $W_n'\le2$ for every $n\ge2$, and also $W_2'\le1$ and $W_3'\le\frac74$. The numerical estimates needed for this are verified with exact rational numbers. For $n\ge4$ the sharper bounds of Theorem~\ref{T} are proved only in this note. In Lean the inequality $B_n<1$ of Proposition~\ref{P2} is obtained from rational bounds for $5\le n\le21$ and analytically for $n\ge22$, and Lemma~\ref{LF} is used in the weaker form $1+2H_n/n$.
 
 \begin{thebibliography}{99}\small
-\bibitem{T} D.~P. Tsvetkov, ``Sendov's second conjecture on the Whitney constants,'' Zenodo, 2026, doi: 10.5281/zenodo.25723570.
+\bibitem{T} D.~P. Tsvetkov, ``Sendov's second conjecture on the Whitney constants,'' version~1, Zenodo, Dec.~28, 2026, doi: 10.5281/zenodo.25723570.
 \bibitem{K1} Yu.~V. Kryakin, ``On Whitney constants,'' (in Russian), \emph{Mat. Zametki}, vol.~46, no.~2, pp.~155--157, 1989.
 \bibitem{So1} A.~Solyanik, ``All Whitney constants $W_n$ are bounded by $W_3$, and $W_3<2/3$,'' Zenodo, Dec.~23, 2026, doi: 10.5281/zenodo.25567195.
 \bibitem{So4} A.~Solyanik, ``A proof of Kryakin's conjecture $\widetilde W_n=1$ for all $n\ge1$ with formal verification in Lean 4,'' Zenodo, Dec.~28, 2026, doi: 10.5281/zenodo.25723588.

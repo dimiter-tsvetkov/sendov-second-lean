@@ -1,5 +1,5 @@
 import SendovSecond
-/-! Prints the definitions, Theorem 1 and the axioms it uses. -/
+/-! Prints the definitions, the two theorems and the axioms they use. -/
 open Sendov
 #print diff
 #print modulus
@@ -16,3 +16,10 @@ open Sendov
 #print Theorem1
 #check @theorem1
 #print axioms theorem1
+#print IsInterpBound
+#print WPrime
+#print Theorem2
+#check @theorem2
+#check @sendov_second
+#print axioms theorem2
+#print axioms sendov_second

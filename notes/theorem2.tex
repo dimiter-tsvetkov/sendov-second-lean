@@ -1,0 +1,516 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemmaL}{Lemma}
+\renewcommand{\thelemmaL}{\Alph{lemmaL}}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\T}{\textup{\cite{T}}}
+
+\title[Sendov's second conjecture: the proof used in Lean]{Sendov's second conjecture on the Whitney constants:\\ the proof used in Lean}
+\author{D. P. Tsvetkov}
+\date{January 1, 2027}
+
+\begin{document}
+\setcounter{theorem}{1}
+\maketitle
+
+\begin{quotation}\small
+This note accompanies the Lean project \texttt{sendov-second-lean}. In the paper~\T{} the inequality $\|f-\cL_n[f]\|\le2\,\omega_n(f)$ follows in one line from Theorem~1 and inequality~(1.1). Here it is derived from Theorem~1 and its proof without~(1.1). This is the proof that is formalized.
+\end{quotation}
+
+\section{The result and the scheme of the proof}
+
+We use the notation of~\T{} $=$ D.~P.~Tsvetkov, \emph{Sendov's second conjecture on the Whitney constants}. For $n\ge2$ and $f\in C[0,1]$ let $\omega_n(f)$ be the supremum of the moduli of the $n$th differences of $f$, let $\cL[f]=\cL_n[f]$ be the polynomial of degree at most $n-1$ that interpolates $f$ at the points $\frac m{n-1}$, $0\le m\le n-1$, and let $\cM[f]$ be the polynomial of degree at most $n-1$ with the same means as $f$ on the $n$ equal parts of $[0,1]$.
+
+\begin{theorem}\label{T}
+For every $n\ge2$ and every $f\in C[0,1]$
+\[
+\|f-\cL[f]\|\le2\,\omega_n(f).
+\]
+More precisely, the best constant $W_n'$ satisfies $W_2'\le1$, $W_3'\le\frac74$, $W_4'\le\frac{67}{34}$ and
+\[
+W_n'\le1+\max(B_n,\gamma_n)<1.97\qquad(n\ge5),
+\]
+where $B_n$ is defined in~\eqref{B} and $\gamma_n=\frac1n\bigl(1+\frac n{n-1}H_{n-1}\bigr)$. Here $B_n\le0.9414$ for $5\le n\le14$ and $B_n\le\frac{1.74\,(1+H_n/n)}{H_n-1.13}<0.97$ for $n\ge15$, so that $W_n'\le1+O(1/\ln n)$.
+\end{theorem}
+
+The proof uses the following results of~\T: Lemma~1, the identity in the proof of Lemma~2, Lemma~4 together with the numbers $\beta_m$ of Sections~4 and~5 (that is, the proof of Theorem~1 of~\T). It does not use inequality~(1.1) of~\T.
+
+\smallskip\emph{The scheme.} Let $g=f-\cM[f]$ after the change of scale to $[0,n]$, so that $f-\cL[f]=g-\cL[g]$. Theorem~1 of~\T{} says that $|\cL[g]|\le1$. If $|g|\le1$ were known, the theorem would follow; this is inequality~(1.1), which we avoid.
+
+(i) \emph{Inner cells, $1\le x\le n-1$.} Here $|g(x)|\le\gamma_n<1$ for $n\ge4$ by an average of differences with a fixed inner node (Lemma~\ref{LG}). Together with $|\cL[g]|\le1$ this gives $|g-\cL[g]|\le1+\gamma_n$.
+
+(ii) \emph{The first cell, $0<x\le1$.} Here the triangle inequality $|g|+|\cL[g]|$ loses too much near $x=0$, because each of the two terms can be close to $1$ there. But $g(0)$ enters $g(x)$ and $\cL[g](x)$ with almost the same weight, and it is enough to pay for it once. The reconstruction of $g(x)$ along the scales (Lemma~\ref{LC}) gives
+\[
+|g(x)-\varphi(x)g(0)|\le\varphi(x)+B_n(x),\qquad\varphi(x)=\prod_{k\ne m}\Bigl(1-\frac xk\Bigr),
+\]
+and the proof of Lemma~4 of~\T{} gives $|\cL[g](x)-p(v)g(0)|\le1-p(v)$, where $p\ge\varphi\ge0$. Hence $|g(x)-\cL[g](x)|\le1+B_n(x)\le1+B_n$ (Proposition~\ref{P1}). The number $B_n$ is less than $1$ for every $n\ge5$ (Proposition~\ref{P2}).
+
+(iii) \emph{The orders $2,3,4$.} $B_3>1$ and $B_4>1$, so near the end point another argument is needed. For $n=2,3$ a few identities between differences give the result directly. For $n=4$ one identity on the points $kx$, $0\le k\le20$, covers $0<x\le\frac1{20}$ (in the scale of $[0,1]$), and (i), (ii) cover the rest.
+
+\begin{table}[ht]
+\centering\small
+\caption{Where each order is treated ($x$ in the scale of $[0,n]$).}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$n$&near the ends&inner part\\
+\midrule
+$2$&identity \eqref{n2}&---\\
+$3$&identities \eqref{F1}, \eqref{F2}, \eqref{F3}&---\\
+$4$&identity \eqref{C4} for $x\le\frac15$, Proposition~\ref{P1} for $\frac1{10}\le x\le1$&Lemma~\ref{LG}\\
+$5\le n\le8$&Proposition~\ref{P1}, $B_n$ evaluated exactly&Lemma~\ref{LG}\\
+$9\le n\le14$&Proposition~\ref{P1}, closed bound~\eqref{crude} evaluated exactly&Lemma~\ref{LG}\\
+$n\ge15$&Proposition~\ref{P1}, analytic bound~\eqref{large}&Lemma~\ref{LG}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Notation and the facts taken from \T}\label{s2}
+
+We work on $[0,n]$. As in~\T,
+\[
+b_j=(-1)^j\binom nj,\qquad D_rg(x)=\sum_{j=0}^nb_j\,g(x+jr),\qquad H_j=\sum_{l=1}^j\frac1l,\qquad H_0=0,
+\]
+a function $g\in C[0,n]$ is \emph{normalized} if $|D_rg(x)|\le1$ for $0\le x<x+nr\le n$ and $\int_0^jg=0$ for $1\le j\le n$, and
+\[
+G(t)=\int_0^tg(u)\,du,\qquad Q(t)=t\prod_{l=1}^n\Bigl(1-\frac tl\Bigr),\qquad N=n-1,\qquad t_m=\frac{mn}N .
+\]
+$\cL[g]$ interpolates $g$ at $t_0,\dots,t_N$. If $f\in C[0,n]$ and $\omega_n(f)\le1$, then $g=f-\cM[f]$ is normalized and $f-\cL[f]=g-\cL[g]$. Together with $g(t)$ the function $g(n-t)$ is normalized, and $\cL[g(n-\cdot)](t)=\cL[g](n-t)$, because $t_{N-m}=n-t_m$. Hence Theorem~\ref{T} is equivalent to
+\begin{equation}\label{goal}
+|g(x)-\cL[g](x)|\le2\qquad(0\le x\le n)\quad\text{for every normalized }g,
+\end{equation}
+and it is enough to consider $0\le x\le\frac n2$. (For $\omega_n(f)=0$ one applies the normalized inequality to $f/\delta$ and lets $\delta\to0$.)
+
+We use the following facts.
+
+\smallskip\textbf{(F1)} \cite[Lemma~1(a) and (2.1)]{T}. $|G|\le|Q|$ on $[0,n]$, and for $0\le j\le n$ and real $u$
+\begin{equation}\label{Qu}
+\binom nj|Q(j+u)|=\Bigl|u\prod_{l=1}^j\Bigl(1+\frac ul\Bigr)\prod_{l=1}^{n-j}\Bigl(1-\frac ul\Bigr)\Bigr| .
+\end{equation}
+
+\textbf{(F2)} \cite[proof of Lemma~1(b)]{T}. $g(0)=\int_0^1D_rg(0)\,dr$, hence $|g(0)|\le1$.
+
+\textbf{(F3)} \cite[Theorem~1]{T}. $|\cL[g]|\le1$ on $[0,n]$ for every normalized $g$ and every $n\ge2$.
+
+\textbf{(F4)} \cite[proof of Lemma~4, first part]{T}. Let $n\ge3$, $0\le x\le\frac nN$, $v=\frac{Nx}n\in[0,1]$ and
+\[
+p(v)=\prod_{l=1}^N\Bigl(1-\frac vl\Bigr).
+\]
+Then for every normalized $g$
+\begin{equation}\label{split}
+\bigl|\cL[g](x)-p(v)\,g(0)\bigr|\le-v\,p'(v)\le1-p(v),
+\end{equation}
+and the function $\lambda_0(v)=p(v)-vp'(v)$ is nonincreasing on $[0,1]$, $\lambda_0(0)=1$.
+
+\smallskip Indeed, in the proof of Lemma~4 of~\T{} the polynomial $\cL[g]$ is written as $p(v)g(0)$ plus the terms with $m\ge1$, and the sum of the moduli of these terms is estimated by $v\sum_{m=1}^N\frac{\beta_m}mq_m(v)=-vp'(v)-v\sum_{m=1}^N\frac{1-\beta_m}mq_m(v)\le-vp'(v)$; the last step is Abel's transformation and condition~(3.1) of~\T, which holds for the numbers $\beta_m$ of Sections~4 and~5 of~\T{} for every $n\ge3$. Finally $(p-vp')'=-vp''\le0$ on $[0,1]$.
+
+\smallskip For a \emph{grid} $z_i=z_0+ih$, $0\le i\le n$, with $h>0$, $z_0\ge0$ and $z_n\le n$, and for $0\le j\le n$ we put
+\begin{equation}\label{Aj}
+A_j=A_j(z_0,h)=\frac1h\int_0^hD_rg(z_j-jr)\,dr .
+\end{equation}
+For $0\le r\le h$ the nodes $z_j+(i-j)r$ of the difference lie between $z_0$ and $z_n$. Hence $|A_j|\le1$ if $g$ is normalized. This is the average of the differences of all steps $r\le h$ in which the $j$th node is kept at $z_j$. The number $A_m$ of \cite[Lemma~1(c)]{T} is $A_m(z_0,\theta)$ for a special grid.
+
+\section{Averages with a fixed node}
+
+\begin{lemmaL}[nodal identity]\label{LA}
+Let $g\in C[0,n]$ (no other assumption on $g$ is needed), let $z_0,\dots,z_n$ be a grid with step $h$ and let $I$ be the polynomial of degree at most $n$ with $I(z_i)=G(z_i)$, $0\le i\le n$. Put $p_i=b_i\,G(z_i)$. Then for $0\le j\le n$
+\begin{gather}
+A_j=b_j\bigl(g(z_j)-I'(z_j)\bigr),\qquad\sum_{j=0}^nA_j=D_hg(z_0),\label{A1}\\
+h\,b_j\,I'(z_j)=\sum_{i\ne j}\frac{p_i}{j-i}+(H_j-H_{n-j})\,p_j .\label{A2}
+\end{gather}
+\end{lemmaL}
+
+\begin{proof}
+This is the proof of \cite[Lemma~1(c)]{T} for an arbitrary grid. Let $h_*=g-I'$. Then $D_rh_*=D_rg$, because $\deg I'\le n-1$, and the integral of $h_*$ between any two points of the grid is zero. Hence
+\[
+hA_j=\int_0^hD_rh_*(z_j-jr)\,dr=h\,b_jh_*(z_j)+\sum_{i\ne j}\frac{b_i}{i-j}\int_{z_j}^{z_i}h_*(u)\,du=h\,b_jh_*(z_j).
+\]
+The sum of the numbers $b_j(g(z_j)-I'(z_j))$ is $D_hg(z_0)-D_hI'(z_0)=D_hg(z_0)$. Lagrange's formula is $I(z_0+hv)=\sum_ip_i\frac{Q(v)}{v-i}$, since $Q'(i)=1/b_i$. Differentiation at $v=j$ and $\frac{Q''(j)}{2Q'(j)}=\sum_{i\ne j}\frac1{j-i}=H_j-H_{n-j}$ give~\eqref{A2}.
+\end{proof}
+
+Let $\alpha_j=\alpha_{n-j}$, $0\le j\le n$, be defined by $\alpha_j=1$ for $\lfloor\frac n2\rfloor\le j\le\lceil\frac n2\rceil$ and, in descending order of $j$,
+\begin{equation}\label{alpha}
+\alpha_j=\min\Bigl\{1,\ \frac1{n-j}\Bigl(\frac n{j+1}+j\,\alpha_{j+1}\Bigr)\Bigr\}\qquad\Bigl(0\le j<\Bigl\lfloor\frac n2\Bigr\rfloor\Bigr).
+\end{equation}
+In particular $\alpha_0=\alpha_n=1$. These are rational numbers; for example $\alpha_1=\frac78$ for $n=5$ and $(\alpha_1,\alpha_2)=(\frac{43}{63},\frac79)$ for $n=8$.
+
+\begin{lemmaL}[averages with a fixed node]\label{LB}
+Let $g$ be normalized. For every grid and every $0\le j\le n$ we have $|A_j(z_0,h)|\le\alpha_j$.
+\end{lemmaL}
+
+\begin{proof}
+\emph{Reflection.} Let $\tilde g(t)=g(n-t)$ and $\tilde z_i=n-z_{n-i}$. Then $D_rg(a)=(-1)^nD_r\tilde g(n-a-nr)$ and $n-(z_j-jr)-nr=\tilde z_{n-j}-(n-j)r$. Hence $A_j(z_0,h)$ for $g$ is $(-1)^n$ times $A_{n-j}(\tilde z_0,h)$ for $\tilde g$. Since $\alpha_j=\alpha_{n-j}$ and $\alpha_j=1$ for $j=0$ and for the central indices, where the bound is $|A_j|\le1$, it is enough to prove the following: if $1\le j<\lfloor\frac n2\rfloor$ and the lemma is true for the index $j+1$ (for all grids and all normalized functions), then it is true for $j$.
+
+\emph{The identity.} Let $\eta=\min\bigl(h,\frac{z_j}{j+1}\bigr)$. Then $\eta>0$, because $z_j\ge jh>0$. For $0<r\le\eta$ let $X=z_j-(j+1)r\ge0$ and
+\[
+\Psi(r)=\int_0^rD_rg(X+y)\,dy=\sum_{i=0}^nb_i\bigl[G(X+(i+1)r)-G(X+ir)\bigr].
+\]
+The nodes of $D_rg(X+y)$, $0\le y\le r$, lie between $X\ge0$ and $X+(n+1)r=z_j+(n-j)r\le z_n\le n$. Hence $|\Psi(r)|\le r$. As in the proof of \cite[Lemma~2]{T} (there with $\tau+i$ in place of $j$), from $k\,b_{k-1}-k\,b_k=(n+1)\,b_{k-1}$ we obtain
+\[
+\begin{aligned}
+\Psi'(r)&=(n+1)D_rg(X+r)-(j+1)\bigl[D_rg(X+r)-D_rg(X)\bigr]\\
+&=(n-j)\,D_rg(z_j-jr)+(j+1)\,D_rg\bigl(z_j-(j+1)r\bigr).
+\end{aligned}
+\]
+We integrate from $0$ to $\eta$. Since $\Psi(r)\to0$ as $r\to0$,
+\begin{equation}\label{adj}
+(n-j)\int_0^\eta D_rg(z_j-jr)\,dr+(j+1)\int_0^\eta D_rg\bigl(z_j-(j+1)r\bigr)\,dr=\Psi(\eta).
+\end{equation}
+
+\emph{The step.} The points $z_j+(i-j-1)\eta$, $0\le i\le n$, form a grid with step $\eta$: the first one is $z_j-(j+1)\eta\ge0$ and the last one is $z_j+(n-j-1)\eta\le z_n$. Its node with index $j+1$ is $z_j$. Therefore the second integral in~\eqref{adj} is $\eta A_{j+1}$ for this grid, and its modulus is at most $\eta\,\alpha_{j+1}$. Thus
+\[
+\Bigl|\int_0^\eta D_rg(z_j-jr)\,dr\Bigr|\le\eta L_j,\qquad L_j=\frac{1+(j+1)\alpha_{j+1}}{n-j}.
+\]
+On $[\eta,h]$ the modulus of the integrand is at most $1$. If $L_j\ge1$, then $\alpha_j=1$ and there is nothing to prove. If $L_j<1$, we use that $\eta\ge\frac{jh}{j+1}$, because $z_j\ge jh$:
+\[
+h|A_j|\le h-(1-L_j)\eta\le h\Bigl(1-\frac{j(1-L_j)}{j+1}\Bigr)=h\cdot\frac{1+jL_j}{j+1}=h\cdot\frac1{n-j}\Bigl(\frac n{j+1}+j\alpha_{j+1}\Bigr).\qedhere
+\]
+\end{proof}
+
+\section{Reconstruction along the scales}
+
+For $0<s\le1$ the points $0,s,2s,\dots,ns$ form a grid. We write
+\[
+A_j(s)=A_j(0,s)=\frac1s\int_0^sD_rg\bigl(j(s-r)\bigr)\,dr,\qquad S(s)=D_sg(0)=\sum_{i=0}^nb_i\,g(is).
+\]
+Let $n\ge3$ and let $m$ be an integer with $2\le m\le n$. We put
+\begin{equation}\label{phi}
+\varphi(u)=\prod_{\substack{1\le i\le n\\ i\ne m}}\Bigl(1-\frac ui\Bigr),\qquad V_j(u)=\prod_{\substack{1\le i\le n\\ i\ne j,m}}\Bigl(1-\frac ui\Bigr),\qquad c_j=\frac1j-\frac1m\qquad(1\le j\le n,\ j\ne m).
+\end{equation}
+
+\begin{lemmaL}[reconstruction]\label{LC}
+Let $g\in C[0,n]$ and $\int_0^jg=0$ for $1\le j\le n$. Then for $0<x\le1$
+\begin{equation}\label{rec}
+g(x)=\varphi(x)\,g(0)+\int_x^1\varphi'(u)\,S\Bigl(\frac xu\Bigr)du-\frac{A_1(x)}n+\sum_{j\ne m}c_j\int_x^1\bigl(2V_j(u)+uV_j'(u)\bigr)A_j\Bigl(\frac xu\Bigr)du .
+\end{equation}
+\end{lemmaL}
+
+\begin{proof}
+For $0<s\le1$ let $P_s$ be the polynomial of degree at most $n$ with $P_s(js)=G(js)$, $0\le j\le n$. Then $P_1=0$. Here and below the prime is the derivative with respect to the argument of the polynomial, and $\partial_s$ is the derivative with respect to the parameter. By Lemma~\ref{LA} for the grid $\{js\}$
+\begin{equation}\label{As}
+A_j(s)=b_j\bigl(g(js)-P_s'(js)\bigr),\qquad\sum_{j=0}^nA_j(s)=S(s).
+\end{equation}
+Let $\Pi_j(u)=\prod_{i\ne j}(1-\frac ui)$, the product over $1\le i\le n$, $i\ne j$. The Lagrange basis polynomial for the nodes $0,1,\dots,n$ that corresponds to the node $j\ge1$ is $-b_j\frac uj\Pi_j(u)$, because $\Pi_j(j)=-\frac1{b_j}$. Hence
+\[
+P_s(y)=-\sum_{j=1}^nb_j\,G(js)\,\frac uj\,\Pi_j(u),\qquad u=\frac ys .
+\]
+Since $G$ is continuously differentiable, $P_s(y)$ is a polynomial in $y$ whose coefficients are continuously differentiable functions of $s\in(0,1]$. We differentiate $P_s(js)=G(js)$ with respect to $s$:
+\[
+(\partial_sP_s)(js)+j\,P_s'(js)=j\,g(js),\qquad\text{that is,}\qquad(\partial_sP_s)(js)=\frac j{b_j}A_j(s)
+\]
+by~\eqref{As}. The function $\partial_sP_s$ is a polynomial of degree at most $n$ in $y$, which vanishes at $y=0$. By Lagrange's formula
+\begin{equation}\label{ds}
+(\partial_sP_s)(y)=-\sum_{j=1}^nu\,\Pi_j(u)\,A_j(s),\qquad u=\frac ys .
+\end{equation}
+We differentiate~\eqref{ds} with respect to $y$, put $y=x$ and integrate over $s$ from $x$ to $1$. Since $P_1=0$,
+\[
+P_x'(x)=\sum_{j=1}^n\int_x^1\bigl(u\Pi_j(u)\bigr)'\Big|_{u=x/s}A_j(s)\,\frac{ds}s=\sum_{j=1}^n\int_x^1\frac{(u\Pi_j(u))'}u\,A_j\Bigl(\frac xu\Bigr)du
+\]
+after the substitution $s=\frac xu$. By~\eqref{As} with $s=x$, $j=1$ we have $g(x)=P_x'(x)-\frac1nA_1(x)$. Therefore
+\begin{equation}\label{K89}
+g(x)=-\frac{A_1(x)}n+\sum_{j=1}^n\int_x^1\frac{(u\Pi_j(u))'}u\,A_j\Bigl(\frac xu\Bigr)du .
+\end{equation}
+
+Now we separate the common part of the kernels. For $j\ne m$ we have $\Pi_j=(1-\frac um)V_j$ and $\varphi=\Pi_m=(1-\frac uj)V_j$, so that $\Pi_j-\varphi=c_j\,uV_j$ and
+\[
+\frac{(u\Pi_j)'}u=\frac{(u\varphi)'}u+c_j\bigl(2V_j+uV_j'\bigr)\quad(j\ne m),\qquad\frac{(u\Pi_m)'}u=\frac{(u\varphi)'}u .
+\]
+By~\eqref{As} the common term is multiplied by $\sum_{j=1}^nA_j(s)=S(s)-A_0(s)$. By definition $sA_0(s)=\int_0^sS(r)\,dr$. Hence $A_0$ is continuously differentiable on $(0,1]$ and $sA_0'(s)=S(s)-A_0(s)$. It follows that
+\[
+\frac d{du}\Bigl[\varphi(u)A_0\Bigl(\frac xu\Bigr)\Bigr]=\varphi'(u)A_0\Bigl(\frac xu\Bigr)-\frac{\varphi(u)}u\Bigl[S\Bigl(\frac xu\Bigr)-A_0\Bigl(\frac xu\Bigr)\Bigr]
+\]
+and therefore
+\[
+\frac{(u\varphi(u))'}u\Bigl[S\Bigl(\frac xu\Bigr)-A_0\Bigl(\frac xu\Bigr)\Bigr]=\varphi'(u)\,S\Bigl(\frac xu\Bigr)-\frac d{du}\Bigl[\varphi(u)A_0\Bigl(\frac xu\Bigr)\Bigr].
+\]
+We integrate from $x$ to $1$. Since $\varphi(1)=0$ (here $m\ne1$ is used) and $A_0(1)=g(0)$ by~\eqref{As} with $s=1$, $j=0$, the last term contributes $\varphi(x)g(0)$. This turns~\eqref{K89} into~\eqref{rec}.
+\end{proof}
+
+\section{The first cell}
+
+From now on
+\begin{equation}\label{m}
+m=\Bigl\lfloor\frac n2\Bigr\rfloor+1 .
+\end{equation}
+Let $w_j=\alpha_j\,|c_j|$ for $1\le j\le n$, $j\ne m$, and for $0\le x\le1$
+\begin{equation}\label{B}
+B_n(x)=\frac{\alpha_1}n+\sum_{j\ne m}w_j\int_x^1\bigl|2V_j(u)+uV_j'(u)\bigr|\,du,\qquad B_n=B_n(0).
+\end{equation}
+The function $B_n(x)$ is nonincreasing.
+
+\begin{lemmaL}\label{LD}
+Let $n\ge3$, $0\le x\le1$ and $v=\frac{Nx}n$. Then $0\le\varphi(x)\le p(v)$.
+\end{lemmaL}
+
+\begin{proof}
+For $n\ge3$ we have $2\le m\le n-1$ and $2m>n$. The factors of $\varphi(x)$ are $1-\frac xk$ with $1\le k\le n$, $k\ne m$, and the factors of $p(v)$ are $1-\frac vk$ with $1\le k\le n-1$. All of them are nonnegative. For $2\le k\le n-1$, $k\ne m$, we have $1-\frac xk\le1-\frac vk$, because $v\le x$. It remains to compare $(1-x)(1-\frac xn)$ with $(1-v)(1-\frac vm)\ge(1-v)(1-\frac xm)$. Since $1-v=1-x+\frac xn$,
+\[
+\Bigl(1-\frac xm\Bigr)(1-v)-\Bigl(1-\frac xn\Bigr)(1-x)=\frac{(2m-n)\,x}{mn}+\frac{(n-m-1)\,x^2}{mn}\ge0 .\qedhere
+\]
+\end{proof}
+
+\begin{proposition}[the first cell]\label{P1}
+Let $n\ge3$, let $g$ be normalized, $0<x\le1$ and $v=\frac{Nx}n$. Then
+\begin{gather}
+|g(x)-\varphi(x)\,g(0)|\le\varphi(x)+B_n(x),\label{P1a}\\
+|g(x)-\cL[g](x)|\le\lambda_0(v)+B_n(x)\le1+B_n .\label{P1b}
+\end{gather}
+\end{proposition}
+
+\begin{proof}
+In~\eqref{rec} we have $|S(\frac xu)|\le1$, because the nodes $0,s,\dots,ns$ with $s=\frac xu\le1$ lie in $[0,n]$, and $|A_j(\frac xu)|\le\alpha_j$ by Lemma~\ref{LB}. On $[0,1]$ the polynomial $\varphi$ is a product of nonnegative nonincreasing factors, so $\varphi'\le0$ and $\int_x^1|\varphi'|=\varphi(x)-\varphi(1)=\varphi(x)$. This gives~\eqref{P1a}. Further,
+\[
+g(x)-\cL[g](x)=\bigl[g(x)-\varphi(x)g(0)\bigr]-\bigl[p(v)-\varphi(x)\bigr]g(0)-\bigl[\cL[g](x)-p(v)g(0)\bigr].
+\]
+By~\eqref{P1a}, Lemma~\ref{LD}, (F2) and~\eqref{split} the modulus of the right-hand side is at most
+\[
+\varphi(x)+B_n(x)+p(v)-\varphi(x)-vp'(v)=\lambda_0(v)+B_n(x),
+\]
+and $\lambda_0\le1$, $B_n(x)\le B_n$.
+\end{proof}
+
+\section{The numbers $B_n$}
+
+\begin{lemmaL}[the kernels]\label{LE}
+Let $S$ be a finite nonempty set of positive integers,
+\[
+V(u)=\prod_{i\in S}\Bigl(1-\frac ui\Bigr),\qquad s=\sum_{i\in S}\frac1i,\qquad f=2V+uV',\qquad K(t)=tV(t)-\int_t^1V(u)\,du .
+\]
+
+\textup{(a)} There is $\tau\in(0,1]$ such that $f\ge0$ on $[0,\tau]$ and $f\le0$ on $(\tau,1]$. For $0\le x\le1$
+\[
+\int_x^1|f(u)|\,du\le2K(\tau)-K(x)-V(1),\qquad K(\tau)=\max_{[0,1]}K,
+\]
+with equality for $x\le\tau$.
+
+\textup{(b)} If $0\le a\le b\le1$ and $f(a)\ge0\ge f(b)$, then $K(a)\le K(\tau)\le K(a)+(b-a)f(a)$. If $f(1)\ge0$, then $\tau=1$ and $K(\tau)=V(1)$.
+
+\textup{(c)} $\displaystyle\int_0^1|f(u)|\,du\le\Bigl(1+\frac2e\Bigr)\frac1s-V(1)$.
+\end{lemmaL}
+
+\begin{proof}
+On $[0,1)$ we have $V>0$ and $V'=-V\sum_{i\in S}\frac1{i-u}$. Hence $f=V(2-\sigma)$ with $\sigma(u)=\sum_{i\in S}\frac u{i-u}$, and $\sigma$ is continuous and increasing on $[0,1)$, $\sigma(0)=0$. Let $\tau$ be the supremum of the $u\in[0,1)$ with $\sigma(u)\le2$; then $\tau>0$. We have $f\ge0$ on $[0,\tau)$ and $f\le0$ on $(\tau,1)$, and by continuity $f\ge0$ on $[0,\tau]$ and $f\le0$ on $(\tau,1]$.
+
+(a) $K'=2V+tV'=f$. Hence $K$ is nondecreasing on $[0,\tau]$ and nonincreasing on $[\tau,1]$, and $K(1)=V(1)$. For $x\le\tau$ the integral is $[K(\tau)-K(x)]+[K(\tau)-K(1)]$. For $x>\tau$ it is $K(x)-K(1)\le2K(\tau)-K(x)-K(1)$.
+
+(b) From $f(a)\ge0$ it follows that $a\le\tau$, and from $f(b)\le0$ that $b\ge\tau$ (for $a<1$ and $b<1$ because $V>0$ there and $\sigma$ is strictly increasing; for $a=1$ the inequality $f(1)\ge0$ means that $1\notin S$ and $\sigma(1)\le2$, so $\tau=1$). On $[a,\tau]$ the function $f$ is the product of the nonnegative nonincreasing functions $V$ and $2-\sigma$, so $f\le f(a)$ there and $K(\tau)=K(a)+\int_a^\tau f\le K(a)+(b-a)f(a)$. If $f(1)\ge0$, then $f\ge0$ on $[0,1]$.
+
+(c) We write $f=V+W'$ with $W(u)=uV(u)$. Here $W'=V(1-\sigma)$, and as above $W$ is nondecreasing up to some point and nonincreasing after it. Therefore
+\[
+\int_0^1|W'|=2\max_{[0,1]}W-W(0)-W(1)=2\max_{[0,1]}W-V(1).
+\]
+Since $1-\frac ui\le e^{-u/i}$, we have $0\le V(u)\le e^{-su}$ on $[0,1]$. Hence $\int_0^1V\le\frac1s$ and $W(u)\le ue^{-su}\le\frac1{es}$.
+\end{proof}
+
+For the kernels in~\eqref{B} we have $S=S_j=\{1,\dots,n\}\setminus\{j,m\}$ and
+\[
+s_j=H_n-\frac1j-\frac1m\ \ge\ s_1=H_n-1-\frac1m>0\qquad(n\ge3).
+\]
+Moreover $V_j(1)=0$ for $j\ne1$, while $V_1(1)=\prod_{i\ge2,\,i\ne m}(1-\frac1i)=\frac1n\cdot\frac m{m-1}$, so that $w_1V_1(1)=\frac{\alpha_1}n$. Thus the term $\frac{\alpha_1}n$ in~\eqref{B} cancels the terms $-w_jV_j(1)$ which Lemma~\ref{LE} produces, and Lemma~\ref{LE}(c) gives
+\begin{equation}\label{crude}
+B_n\le\Bigl(1+\frac2e\Bigr)\sum_{j\ne m}\frac{w_j}{s_j}\qquad(n\ge3).
+\end{equation}
+
+\begin{lemmaL}[the sum of the weights]\label{LF}
+For $n\ge4$ we have $\displaystyle C_n:=\sum_{j\ne m}w_j\le1+\frac{H_n}n$.
+\end{lemmaL}
+
+\begin{proof}
+Let $J=\lceil\frac n2\rceil-1$ be the largest integer less than $\frac n2$. For $1\le j\le J$ we have $j<m\le n-j$, so $|c_j|+|c_{n-j}|=\frac1j-\frac1{n-j}$, and $\alpha_{n-j}=\alpha_j$. The remaining indices are $j=n$ and, for even $n$, $j=\frac n2$. Since $\alpha_n=\alpha_{n/2}=1$,
+\[
+C_n=\sum_{j=1}^J\alpha_j\Bigl(\frac1j-\frac1{n-j}\Bigr)+E_n,\qquad E_n=\Bigl(\frac1m-\frac1n\Bigr)+\Bigl[\frac2n-\frac1m\Bigr]_{n\text{ even}} .
+\]
+For even $n$ this is $E_n=\frac1n$, and for odd $n$ we have $m=\frac{n+1}2$ and $E_n=\frac{n-1}{n(n+1)}<\frac1n$.
+
+For $1\le j\le J$ we have $(n-j)\alpha_j\le\frac n{j+1}+j\alpha_{j+1}$. For $j<\lfloor\frac n2\rfloor$ this is~\eqref{alpha}. The only other case is $n$ odd, $j=J=\frac{n-1}2$, where $\alpha_j=\alpha_{j+1}=1$ and the inequality reads $\frac{n+1}2\le\frac{2n}{n+1}+\frac{n-1}2$. Subtracting $j\alpha_j$ and dividing by $j(n-j)$ we get
+\[
+\alpha_j\Bigl(\frac1j-\frac1{n-j}\Bigr)\le\frac n{j(j+1)(n-j)}+\frac{\alpha_{j+1}-\alpha_j}{n-j}=\frac1{j(j+1)}+\frac1{(j+1)(n-j)}+\frac{\alpha_{j+1}-\alpha_j}{n-j}.
+\]
+We sum over $1\le j\le J$. The first terms give $1-\frac1{J+1}$. By summation by parts and $0\le\alpha_j\le1$
+\[
+\sum_{j=1}^J\frac{\alpha_{j+1}-\alpha_j}{n-j}=\frac{\alpha_{J+1}}{n-J}-\frac{\alpha_1}{n-1}-\sum_{j=2}^J\alpha_j\Bigl(\frac1{n-j}-\frac1{n-j+1}\Bigr)\le\frac1{n-J}\le\frac1{J+1},
+\]
+because $n-J\ge J+1$. By partial fractions and $H_{J+1}-H_{n-J-1}\le\frac1{J+1}\le\frac2n$
+\[
+\sum_{j=1}^J\frac1{(j+1)(n-j)}=\frac{H_{J+1}-1+H_{n-1}-H_{n-J-1}}{n+1}\le\frac{H_{n-1}-1+\frac2n}{n+1}=\frac{H_n-1+\frac1n}{n+1}\le\frac{H_n-1}n ,
+\]
+where the last inequality is equivalent to $H_n\ge2$, that is, to $n\ge4$. Altogether $C_n\le1+\frac{H_n-1}n+E_n\le1+\frac{H_n}n$.
+\end{proof}
+
+\begin{proposition}\label{P2}
+$B_n<1$ for every $n\ge5$. More precisely, $B_n\le0.9414$ for $5\le n\le14$, and for $n\ge15$
+\begin{equation}\label{large}
+B_n\le\Bigl(1+\frac2e\Bigr)\frac{1+H_n/n}{H_n-1-\frac1m}\le0.967 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{The orders $n\ge15$.} By~\eqref{crude}, $s_j\ge s_1$ and Lemma~\ref{LF}
+\[
+B_n\le\Bigl(1+\frac2e\Bigr)\frac{C_n}{s_1}\le\Bigl(1+\frac2e\Bigr)\frac{1+H_n/n}{H_n-1-\frac1m}.
+\]
+As $n$ increases, $H_n$ increases, $\frac1m$ does not increase and $\frac{H_n}n$ decreases (the last because $\frac n{n+1}\le H_n$). Hence the right-hand side decreases. For $n=15$ we have $m=8$, $H_{15}=\frac{1195757}{360360}=3.3182\ldots$, and the right-hand side is $1.73576\cdot\frac{1.22122}{2.19322}<0.967$.
+
+\emph{The orders $5\le n\le14$.} By Lemma~\ref{LE}(a) with $x=0$ and $K_j(0)=-\int_0^1V_j$,
+\[
+B_n=\frac{\alpha_1}n+\sum_{j\ne m}w_j\Bigl(2K_j(\tau_j)+\int_0^1V_j-V_j(1)\Bigr),
+\]
+where $K_j$ and $\tau_j$ correspond to $V_j$. For each $j$ we take rational numbers $a_j\le b_j$ with $f_j(a_j)\ge0\ge f_j(b_j)$ and use Lemma~\ref{LE}(b); if $f_j(1)\ge0$, then $K_j(\tau_j)=V_j(1)$. All quantities are values of polynomials with rational coefficients at rational points. The resulting upper bounds are in the second row of Table~\ref{tabB}; the largest is $0.9414$ for $n=5$. For $5\le n\le8$ the numbers $a_j$, $b_j$ with denominator $1024$ are in Table~\ref{tabT} (the program takes $b_j-a_j=2^{-40}$).
+
+For $9\le n\le14$ the inequality $B_n<1$ also follows without the polynomials $V_j$: the right-hand side of~\eqref{crude} is a rational expression in the rational numbers $\alpha_j$ and $H_n$, apart from the factor $1+\frac2e<1.735759$, and its values are in the third row of Table~\ref{tabB}; the largest is $0.9851$ for $n=9$. Thus the kernels have to be integrated only for $n=5,6,7,8$.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\caption{Upper bounds for $B_n$, rounded up (exact rational arithmetic). For $B_n<1$ the second row is needed only for $5\le n\le8$; for $9\le n\le14$ the third row is enough.}\label{tabB}
+\setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+$n$&5&6&7&8&9&10&11&12&13&14\\
+\midrule
+$m$&3&4&4&5&5&6&6&7&7&8\\
+$B_n\le$&0.9414&0.8597&0.7660&0.7201&0.6667&0.6383&0.6036&0.5838&0.5591&0.5444\\
+right side of \eqref{crude} $\le$&1.4721&1.3065&1.1497&1.0714&0.9851&0.9378&0.8827&0.8505&0.8118&0.7880\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{The data for $5\le n\le8$: for each $j\ne m$ the weight $w_j$ and a bracket $[a_j,b_j]\ni\tau_j$ in units of $\frac1{1024}$ (``---'' means $f_j(1)\ge0$, $\tau_j=1$), and the resulting upper bound for $I_j=\int_0^1|2V_j+uV_j'|$.}\label{tabT}
+\begin{tabular}{@{}llll@{\qquad}llll@{}}
+\toprule
+$(n,j)$&$w_j$&$[a_j,b_j]$&$I_j\le$&$(n,j)$&$w_j$&$[a_j,b_j]$&$I_j\le$\\
+\midrule
+$(5,1)$&$7/12$&---&$0.91042$&$(7,5)$&$13/300$&$[561,562]$&$0.50784$\\
+$(5,2)$&$1/6$&$[640,641]$&$0.67807$&$(7,6)$&$131/2160$&$[557,558]$&$0.50171$\\
+$(5,4)$&$7/96$&$[605,606]$&$0.60088$&$(7,7)$&$3/28$&$[555,556]$&$0.49748$\\
+$(5,5)$&$2/15$&$[599,600]$&$0.58845$&$(8,1)$&$172/315$&$[925,926]$&$0.64504$\\
+$(6,1)$&$3/5$&---&$0.76963$&$(8,2)$&$7/30$&$[584,585]$&$0.53901$\\
+$(6,2)$&$1/4$&$[614,615]$&$0.60914$&$(8,3)$&$2/15$&$[559,560]$&$0.50225$\\
+$(6,3)$&$1/12$&$[589,590]$&$0.56368$&$(8,4)$&$1/20$&$[550,551]$&$0.48666$\\
+$(6,5)$&$1/25$&$[574,575]$&$0.53412$&$(8,6)$&$7/270$&$[541,542]$&$0.47250$\\
+$(6,6)$&$1/12$&$[570,571]$&$0.52745$&$(8,7)$&$86/2205$&$[539,540]$&$0.46868$\\
+$(7,1)$&$131/240$&$[988,989]$&$0.70873$&$(8,8)$&$3/40$&$[537,538]$&$0.46588$\\
+$(7,2)$&$13/60$&$[601,602]$&$0.57621$&&&&\\
+$(7,3)$&$1/12$&$[576,577]$&$0.53488$&&&&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The inner cells}
+
+\begin{lemmaL}\label{LG}
+Let $n\ge2$, let $g$ be normalized and $1\le x\le n-1$. Then
+\[
+|g(x)|\le\gamma_n:=\frac1n\Bigl(1+\frac n{n-1}H_{n-1}\Bigr).
+\]
+We have $\gamma_n<1$ for $n\ge4$; $\gamma_4=\frac{31}{36}$, $\gamma_5=\frac{173}{240}$.
+\end{lemmaL}
+
+\begin{proof}
+Let $i=\lfloor x\rfloor$ and $w=x-i$ (for $x=n-1$ we take $i=n-1$, $w=0$). If $w>\frac{n-i}n$, then $i\le n-2$ and for the normalized function $g(n-t)$ and the point $n-x=(n-i-1)+(1-w)$ we have $1-w<\frac in<\frac{n-(n-i-1)}n$. Hence we may assume that $1\le i\le n-1$ and $w\le\frac{n-i}n$.
+
+Let $s=\frac w{n-i}\le\frac1n$, $h=1-s\ge\frac{n-1}n$ and $z_j=j+(n-j)s=ns+jh$. This is a grid with $z_i=x$ and $z_n=n$. By Lemma~\ref{LA} and $|A_i|\le1$
+\[
+\binom ni|g(x)|\le1+\frac1h\Bigl(\sum_{j\ne i}\frac{|p_j|}{|j-i|}+|H_i-H_{n-i}|\,|p_i|\Bigr),\qquad p_j=b_jG(z_j).
+\]
+We claim that $|p_j|\le\frac12$ for all $j$. By (F1), $|p_j|\le\binom nj|Q(j+u)|$ with $u=(n-j)s\in[0,1]$, and we use~\eqref{Qu}. For $j=0$ the right-hand side of~\eqref{Qu} is at most $u(1-u)\le\frac14$. For $1\le j\le\frac n2$ we pair the factors with equal $l\le j$; the other factors are at most $1$, so the product is at most $u(1-u^2)<0.39$. For $j=n$ we have $p_n=0$. Let $\frac n2<j<n$ and $\rho=\frac{n-j}n<\frac12$. Then $u\le\rho$, the factors with $l\le n-j$ are paired, and the remaining ones give
+\[
+\begin{aligned}
+\binom nj|Q(j+u)|&\le u\prod_{l=n-j+1}^j\Bigl(1+\frac ul\Bigr)\le u\exp\bigl(u(H_j-H_{n-j})\bigr)\le u\Bigl(\frac{1-\rho}\rho\Bigr)^u\\
+&\le\rho^{1-\rho}(1-\rho)^\rho\le2\rho(1-\rho)\le\frac12 .
+\end{aligned}
+\]
+Here we used $H_j-H_{n-j}\le\ln\frac j{n-j}$, the monotonicity in $u$ and the inequality between the weighted geometric and arithmetic means. Since $\sum_{j\ne i}\frac1{|j-i|}+|H_i-H_{n-i}|=2\max(H_i,H_{n-i})\le2H_{n-1}$ and $\binom ni\ge n$, we obtain $n|g(x)|\le1+\frac n{n-1}H_{n-1}$.
+
+The inequality $\gamma_n<1$ is $nH_{n-1}<(n-1)^2$. It is true for $n=4$, and the difference of the two sides increases with $n$, because $n^2-(n+1)H_n-(n-1)^2+nH_{n-1}=2n-2-H_n>0$.
+\end{proof}
+
+\section{Proof of Theorem \ref{T} for $n\ge5$}
+
+Let $g$ be normalized and $0\le x\le\frac n2$. For $x=0$ the left-hand side of~\eqref{goal} is zero. For $0<x\le1$ Propositions~\ref{P1} and~\ref{P2} give $|g(x)-\cL[g](x)|\le1+B_n<2$. For $1\le x\le\frac n2$ we have $|g(x)|\le\gamma_n$ by Lemma~\ref{LG} and $|\cL[g](x)|\le1$ by (F3). Hence $|g-\cL[g]|\le1+\max(B_n,\gamma_n)$ on $[0,n]$, and this is less than $1.97$ by Proposition~\ref{P2} and $\gamma_n\le\gamma_5<0.73$ (the numbers $\frac1n$ and $\frac{H_{n-1}}{n-1}$ decrease). The estimate $W_n'\le1+O(1/\ln n)$ follows from~\eqref{large} and $\gamma_n=O(\frac{\ln n}n)$.\qed
+
+\section{The orders $2$, $3$, $4$}\label{ssmall}
+
+Here it is convenient to work on $[0,1]$ with $e=f-\cL[f]$. Let $\omega_n(f)\le1$. Then $e$ is continuous, $e(\frac m{n-1})=0$ for $0\le m\le n-1$, and
+\[
+|D_he(y)|\le1\qquad(0\le y<y+nh\le1),\qquad D_he(y)=\sum_{j=0}^n(-1)^j\binom nje(y+jh),
+\]
+because $D_h\cL[f]=0$. Let $M=\max|e|$ and let $M=|e(x_0)|$. Since $e(1-x)$ has the same properties, we may assume that $0<x_0\le\frac12$ (if $M=0$ there is nothing to prove).
+
+\smallskip\emph{The order $n=2$.} For $0<x\le\frac12$
+\begin{equation}\label{n2}
+D_xe(0)=e(0)-2e(x)+e(2x)=-2e(x)+e(2x).
+\end{equation}
+With $x=x_0$ this gives $2M\le1+M$, that is, $M\le1$.
+
+\smallskip\emph{The order $n=3$.} The zeros of $e$ are $0,\frac12,1$. The following identities are verified by expanding the differences.
+
+For $\frac14\le x<\frac12$ and $h=\frac12-x$ (all points lie in $[0,1]$, and $x+h=\frac12$):
+\begin{equation}\label{F1}
+3D_he(x-h)+D_he(x)=3e(x-h)-8e(x)+6e\bigl(\tfrac12\bigr)-e(x+3h).
+\end{equation}
+For $0<x\le\frac14$:
+\begin{equation}\label{F2}
+3D_xe(0)+D_xe(x)=3e(0)-8e(x)+6e(2x)-e(4x).
+\end{equation}
+For $0<x\le\frac16$:
+\begin{equation}\label{F3}
+9D_xe(0)+3D_xe(x)+D_{2x}e(0)=10e(0)-24e(x)+15e(2x)-e(6x).
+\end{equation}
+From~\eqref{F1} we get $8|e(x)|\le4+4M$, that is,
+\begin{equation}\label{mid}
+|e(x)|\le\frac{1+M}2\qquad\Bigl(\frac14\le x\le\frac12\Bigr).
+\end{equation}
+If $\frac14\le x_0<\frac12$, then~\eqref{mid} gives $M\le1$. If $\frac16<x_0<\frac14$, then $2x_0\in(\frac13,\frac12)$, and~\eqref{F2} and~\eqref{mid} give $8M\le4+6\cdot\frac{1+M}2+M$, that is, $M\le\frac74$. If $0<x_0\le\frac16$, then~\eqref{F3} gives $24M\le13+16M$, that is, $M\le\frac{13}8$. Hence $W_3'\le\frac74$.
+
+\smallskip\emph{The order $n=4$.} For $0<x\le\frac1{20}$ we have the identity
+\begin{equation}\label{C4}
+\begin{aligned}
+&26D_xe(0)+18D_xe(x)+3D_xe(4x)-2D_xe(6x)+10D_{2x}e(0)-D_{2x}e(x)+2D_{2x}e(2x)\\
+&\qquad{}+2D_{3x}e(0)+2D_{4x}e(0)+D_{4x}e(4x)\\
+&=40e(0)-87e(x)+46e(2x)+2e(4x)+e(8x)-e(9x)-2e(16x)+e(20x).
+\end{aligned}
+\end{equation}
+The sum of the moduli of the multipliers on the left is $67$, and on the right the coefficients of the points other than $0$ and $x$ have the sum of moduli $53$. All points $kx$, $0\le k\le20$, lie in $[0,1]$. If $0<x_0\le\frac1{20}$, then~\eqref{C4} with $x=x_0$ and $e(0)=0$ gives $87M\le67+53M$, that is, $M\le\frac{67}{34}<1.971$.
+
+Let $\frac1{20}<x_0\le\frac14$. In the scale of $[0,n]$ the point is $x=4x_0\in[\frac1{10},1]$, and $v=\frac34x\ge\frac3{40}$. By~\eqref{P1b} and the monotonicity of $\lambda_0$ and $B_4(\cdot)$
+\[
+M\le\lambda_0\bigl(\tfrac3{40}\bigr)+B_4\bigl(\tfrac1{10}\bigr)=\frac{63649}{64000}+B_4\bigl(\tfrac1{10}\bigr)<0.9946+0.9511<1.946 .
+\]
+Here $\lambda_0(v)=p(v)\bigl(1+\frac v{1-v}+\frac v{2-v}+\frac v{3-v}\bigr)$ with $p(v)=(1-v)(1-\frac v2)(1-\frac v3)$, and $B_4(\frac1{10})$ is evaluated by Lemma~\ref{LE}(a),(b) as in the proof of Proposition~\ref{P2} (here $m=3$ and all $\alpha_j=1$).
+
+Finally let $\frac14\le x_0\le\frac12$. In the scale of $[0,n]$ the point lies in $[1,2]$, and Lemma~\ref{LG} and (F3) give $M\le1+\gamma_4=\frac{67}{36}$. Hence $W_4'\le\frac{67}{34}$.\qed
+
+\section{Remarks}\label{srem}
+
+\emph{Sources.} The reconstruction formula~\eqref{K89} is due to Kryakin~\cite{K1}. The numbers $\alpha_j$, the formula~\eqref{rec} with a central index, the function $B_n(x)$, Lemma~\ref{LF} and the estimate of Lemma~\ref{LG} were found by Solyanik~\cite{So1,So4}. The cancellation of $g(0)$ at the end point goes back to a note of Kryakin linked in~\cite{KB} and is used in~\cite{So5,So6}, where better bounds for $W_n'$ are obtained by the same scheme. Here the Lagrange sum is estimated by the exact inequality~\eqref{split} from the proof of Theorem~1 of~\T, so that the first cell needs only $B_n<1$. The orders $2$ and $3$ were settled by Whitney~\cite{W} and the order $4$ by Danilenko~\cite{D}.
+
+\emph{In Lean.} All numerical statements are verified in Lean with exact rational numbers. There Proposition~\ref{P2} is evaluated exactly for $5\le n\le21$ and proved analytically for $n\ge22$, and Lemma~\ref{LF} is used in the weaker form $1+2H_n/n$.
+
+\begin{thebibliography}{So1}\small
+\bibitem[T]{T} D.~P. Tsvetkov, ``Sendov's second conjecture on the Whitney constants,'' Zenodo, 2026, doi: 10.5281/zenodo.25723570.
+\bibitem[Ts]{Ts} D.~P. Tsvetkov, ``The rate of convergence of the Whitney constants,'' version~4, Zenodo, Dec.~28, 2026, doi: 10.5281/zenodo.25733505.
+\bibitem[W]{W} H.~Whitney, ``On functions with bounded $n$th differences,'' \emph{J. Math. Pures Appl. (9)}, vol.~36, pp.~67--95, 1957.
+\bibitem[K1]{K1} Yu.~V. Kryakin, ``On Whitney constants,'' \emph{Mat. Zametki}, vol.~46, no.~2, pp.~155--157, 1989.
+\bibitem[So1]{So1} A.~Solyanik, ``All Whitney constants $W_n$ are bounded by $W_3$, and $W_3<2/3$,'' Zenodo, Dec.~23, 2026, doi: 10.5281/zenodo.25567195.
+\bibitem[So4]{So4} A.~Solyanik, ``A proof of Kryakin's conjecture $\widetilde W_n=1$ for all $n\ge1$ with formal verification in Lean 4,'' Zenodo, Dec.~28, 2026, doi: 10.5281/zenodo.25723588.
+\bibitem[So5]{So5} A.~Solyanik, ``A proof of Sendov's conjecture on Whitney interpolation constants,'' Zenodo, Dec.~28, 2026, doi: 10.5281/zenodo.25730470.
+\bibitem[So6]{So6} A.~Solyanik, ``All Whitney interpolation constants are bounded by $W_3'$ and $W_3'<9/7$,'' Zenodo, Dec.~29, 2026, doi: 10.5281/zenodo.25733665.
+\bibitem[KB]{KB} Yu.~V. Kryakin, ``The intimate life of the Whitney constants,'' (in Russian), blog post with linked notes, Dec.~22, 2026, in particular ``Whitney interpolation constants. Cancellation at the endpoint'' of Dec.~21.
+\bibitem[D]{D} I.~G. Danilenko, ``On the Sendov problem on the Whitney interpolation constant,'' \emph{Ukr. Math. J.}, vol.~50, no.~5, pp.~831--833, 1998.
+\end{thebibliography}
+
+\end{document}

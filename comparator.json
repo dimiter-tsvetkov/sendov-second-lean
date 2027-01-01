@@ -1,6 +1,6 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["theorem1_inequality", "theorem1_sharp"],
+  "theorem_names": ["theorem1_inequality", "theorem1_sharp", "sendov_second_conjecture"],
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
 }

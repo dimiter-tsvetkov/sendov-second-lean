@@ -5,8 +5,8 @@ on:
 permissions:
   contents: read
 jobs:
-  theorem1:
-    name: Theorem 1 (Mathlib only)
+  check:
+    name: Theorems 1 and 2
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -17,31 +17,9 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Download the compiled Mathlib
         run: lake exe cache get
-      - name: Check Theorem 1
+      - name: Check the proofs
         run: lake build
-      - name: Statement and axioms
-        run: |
-          set -o pipefail
-          lake env lean Audit.lean | tee audit-now.txt
-          diff audit-now.txt audit-output.txt
-  theorem2:
-    name: Theorem 2 (with inequality (1.1))
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    defaults:
-      run:
-        working-directory: theorem2
-    steps:
-      - uses: actions/checkout@v5
-      - name: Install Lean
-        run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Download the compiled Mathlib
-        run: lake exe cache get
-      - name: Check Theorem 2
-        run: ./check.sh
-      - name: Statement and axioms
+      - name: Statements and axioms
         run: |
           set -o pipefail
           lake env lean Audit.lean | tee audit-now.txt

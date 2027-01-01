@@ -1,6 +1,0 @@
-{
-  "challenge_module": "Challenge2",
-  "solution_module": "Solution2",
-  "theorem_names": ["sendov_second_conjecture"],
-  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
-}

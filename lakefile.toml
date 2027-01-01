@@ -1,6 +1,6 @@
 name = "sendov-second"
-version = "2.0.0"
-defaultTargets = ["SendovSecond"]
+version = "3.0.0"
+defaultTargets = ["SendovSecond", "Solution"]
 # The sources are ordinary files, not modules of the new module system.
 allowNonModules = true
 
@@ -9,7 +9,7 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.37.1"
 
-# Theorem 1. It rests on Mathlib only.
+# Theorems 1 and 2. They rest on Mathlib only.
 [[lean_lib]]
 name = "SendovSecond"
 

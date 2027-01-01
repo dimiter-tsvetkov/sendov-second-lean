@@ -48,3 +48,20 @@ def Sendov.Theorem1 : Prop :=
 ∀ (n : ℕ), 2 ≤ n → IsLeast {K | IsDiffBound n K} 1
 theorem1 : Theorem1
 'Sendov.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Sendov.IsInterpBound : ℕ → ENNReal → Prop :=
+fun n K =>
+  ∀ (f : ℝ → ℝ),
+    ContinuousOn f (Set.Icc 0 1) →
+      supDist f (fun x => Polynomial.eval x (interp n f)) (Set.Icc 0 1) ≤ K * modulus n f (Set.Icc 0 1)
+def Sendov.WPrime : ℕ → ENNReal :=
+fun n => sInf {K | IsInterpBound n K}
+def Sendov.Theorem2 : Prop :=
+∀ (n : ℕ), 2 ≤ n → WPrime n ≤ 2
+theorem2 : Theorem2
+sendov_second : ∀ (n : ℕ),
+  2 ≤ n →
+    ∀ (f : ℝ → ℝ),
+      ContinuousOn f (Set.Icc 0 1) →
+        supDist f (fun x => Polynomial.eval x (interp n f)) (Set.Icc 0 1) ≤ 2 * modulus n f (Set.Icc 0 1)
+'Sendov.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sendov.sendov_second' depends on axioms: [propext, Classical.choice, Quot.sound]

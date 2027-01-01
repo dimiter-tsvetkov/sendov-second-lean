@@ -48,11 +48,18 @@ copy, enable the workflows, choose **Lean check** and press **Run workflow**. A 
 Lean has accepted the proofs and that the statements and the axioms are exactly those in the files
 `audit-output.txt`. The results for this repository are in its own tab **Actions**.
 
-The notebook [`check_in_colab.ipynb`](check_in_colab.ipynb) does the same in Google Colab.
+### The full check with all kernels
+
+The notebook [`check_in_colab.ipynb`](check_in_colab.ipynb) makes the strictest check in Google Colab.
+The tool Comparator, a part of Lean, compares the proved theorems with the short files
+[`Challenge.lean`](Challenge.lean) and [`Challenge2.lean`](theorem2/Challenge2.lean). They contain only the
+statements, written with the notions of Mathlib. Then the proofs are checked by six kernels, the standard and the
+paranoid kernel of Lean, *lean4lean*, *nanoda*, *con-leche* and *con-ron*.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dimiter-tsvetkov/sendov-second-lean/blob/main/check_in_colab.ipynb)
 
-Choose **Runtime → Run all** and leave the page open.
+Choose **Runtime → Run all** and leave the page open. Theorem 1 is checked on a free machine. For Theorem 2
+choose first **Runtime → Change runtime type → High-RAM**.
 
 ### On your computer
 
@@ -91,6 +98,8 @@ This takes half an hour or more and needs a computer with 16 GB of memory. The p
 | `Large1` to `Large9` | the orders `n ≥ 300` |
 | `Theorem1` | Theorem 1, and Theorem 2 under the assumption (1.1) |
 | `theorem2/SendovTheorem2` | Theorem 2 |
+| `Explicit`, `Challenge`, `Solution`, `comparator.json` | Theorem 1 in the notions of Mathlib, for Comparator |
+| `theorem2/Challenge2`, `theorem2/Solution2` | the same for Sendov's second conjecture |
 
 The proof follows the paper. For `n ≥ 4` some numerical estimates of Sections 4 and 5 are replaced
 by simpler ones, and the comments in the files say where.

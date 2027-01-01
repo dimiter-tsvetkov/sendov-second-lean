@@ -43,7 +43,7 @@ More precisely, the best constant $W_n'$ satisfies $W_2'\le1$, $W_3'\le\frac74$,
 \[
 W_n'\le1+\max(B_n,\gamma_n)<1.97\qquad(n\ge5),
 \]
-where $B_n$ is defined in~\eqref{B} and $\gamma_n=\frac1n\bigl(1+\frac n{n-1}H_{n-1}\bigr)$. Here $B_n\le0.9414$ for $5\le n\le14$ and $B_n\le\frac{1.74\,(1+H_n/n)}{H_n-1.13}<0.97$ for $n\ge15$, so that $W_n'\le1+O(1/\ln n)$.
+where $B_n$ is defined in~\eqref{B} and $\gamma_n=\frac1n\bigl(1+\frac n{n-1}H_{n-1}\bigr)$. Here $B_n\le0.9414$ for $5\le n\le14$ and $B_n\le\bigl(1+\frac2e\bigr)\frac{1+H_n/n}{H_n-1-1/m}<0.97$ for $n\ge15$, $m=\lfloor\frac n2\rfloor+1$, so that $W_n'\le1+O(1/\ln n)$.
 \end{theorem}
 
 The proof uses the following results of~\T: Lemma~1, the identity in the proof of Lemma~2, Lemma~4 together with the numbers $\beta_m$ of Sections~4 and~5 (that is, the proof of Theorem~1 of~\T). It does not use inequality~(1.1) of~\T.
@@ -367,7 +367,7 @@ As $n$ increases, $H_n$ increases, $\frac1m$ does not increase and $\frac{H_n}n$
 \[
 B_n=\frac{\alpha_1}n+\sum_{j\ne m}w_j\Bigl(2K_j(\tau_j)+\int_0^1V_j-V_j(1)\Bigr),
 \]
-where $K_j$ and $\tau_j$ correspond to $V_j$. For each $j$ we take rational numbers $a_j\le b_j$ with $f_j(a_j)\ge0\ge f_j(b_j)$ and use Lemma~\ref{LE}(b); if $f_j(1)\ge0$, then $K_j(\tau_j)=V_j(1)$. All quantities are values of polynomials with rational coefficients at rational points. The resulting upper bounds are in the second row of Table~\ref{tabB}; the largest is $0.9414$ for $n=5$. For $5\le n\le8$ the numbers $a_j$, $b_j$ with denominator $1024$ are in Table~\ref{tabT} (the program takes $b_j-a_j=2^{-40}$).
+where $K_j$ and $\tau_j$ correspond to $V_j$. For each $j$ we take rational numbers $a_j\le b_j$ with $f_j(a_j)\ge0\ge f_j(b_j)$ and use Lemma~\ref{LE}(b); if $f_j(1)\ge0$, then $K_j(\tau_j)=V_j(1)$. All quantities are values of polynomials with rational coefficients at rational points. The resulting upper bounds are in the second row of Table~\ref{tabB}; the largest is $0.9414$ for $n=5$. For $5\le n\le8$ the numbers $a_j$, $b_j$ with denominator $1024$ are in Table~\ref{tabT}.
 
 For $9\le n\le14$ the inequality $B_n<1$ also follows without the polynomials $V_j$: the right-hand side of~\eqref{crude} is a rational expression in the rational numbers $\alpha_j$ and $H_n$, apart from the factor $1+\frac2e<1.735759$, and its values are in the third row of Table~\ref{tabB}; the largest is $0.9851$ for $n=9$. Thus the kernels have to be integrated only for $n=5,6,7,8$.
 \end{proof}
@@ -496,7 +496,7 @@ Finally let $\frac14\le x_0\le\frac12$. In the scale of $[0,n]$ the point lies i
 
 \section{Remarks}\label{srem}
 
-\emph{Sources.} The reconstruction formula~\eqref{K89} is due to Kryakin~\cite{K1}. The numbers $\alpha_j$, the formula~\eqref{rec} with a central index, the function $B_n(x)$, Lemma~\ref{LF} and the estimate of Lemma~\ref{LG} were found by Solyanik~\cite{So1,So4}. The cancellation of $g(0)$ at the end point goes back to a note of Kryakin linked in~\cite{KB} and is used in~\cite{So5,So6}, where better bounds for $W_n'$ are obtained by the same scheme. Here the Lagrange sum is estimated by the exact inequality~\eqref{split} from the proof of Theorem~1 of~\T, so that the first cell needs only $B_n<1$. The orders $2$ and $3$ were settled by Whitney~\cite{W} and the order $4$ by Danilenko~\cite{D}.
+\emph{Sources.} The reconstruction formula~\eqref{K89} is due to Kryakin~\cite{K1}. The numbers $\alpha_j$, the formula~\eqref{rec} with a central index, the function $B_n(x)$, Lemma~\ref{LF} and the estimate of Lemma~\ref{LG} were found by Solyanik~\cite{So1,So4}. The idea of keeping the term with $g(0)$ at the end point goes back to a note of Kryakin linked in~\cite{KB}. Lemma~\ref{LD} and the cancellation in~\eqref{P1b} are used by Solyanik in~\cite{So5,So6}, where better bounds for $W_n'$ are obtained. Here the Lagrange sum is estimated by the exact inequality~\eqref{split} from the proof of Theorem~1 of~\T, so that the first cell needs only $B_n<1$. The orders $2$ and $3$ were settled by Whitney~\cite{W} and the order $4$ by Danilenko~\cite{D}.
 
 \emph{In Lean.} All numerical statements are verified in Lean with exact rational numbers. There Proposition~\ref{P2} is evaluated exactly for $5\le n\le21$ and proved analytically for $n\ge22$, and Lemma~\ref{LF} is used in the weaker form $1+2H_n/n$.
 

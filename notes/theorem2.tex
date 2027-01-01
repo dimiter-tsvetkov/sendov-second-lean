@@ -499,7 +499,7 @@ Finally let $\frac14\le x_0\le\frac12$. In the scale of $[0,n]$ the point lies i
 
 \emph{Sources.} The reconstruction formula~\eqref{K89} is due to Kryakin~\cite{K1}. The numbers $\alpha_j$, the formula~\eqref{rec} with a central index, the function $B_n(x)$, Lemma~\ref{LF} and the estimate of Lemma~\ref{LG} were found by Solyanik~\cite{So1,So4}. The idea of keeping the term with $g(0)$ at the end point goes back to a note of Kryakin linked in~\cite{KB}. Lemma~\ref{LD} and the cancellation in~\eqref{P1b} are used by Solyanik in~\cite{So5,So6}, where better bounds for $W_n'$ are obtained. Here the Lagrange sum is estimated by the exact inequality~\eqref{split} from the proof of Theorem~1 of~\T, so that the first cell needs only $B_n<1$. The orders $2$ and $3$ were settled by Whitney~\cite{W} and the order $4$ by Danilenko~\cite{D}.
 
-\emph{In Lean.} The formal proof gives $W_n'\le2$ for every $n\ge2$, and also $W_2'\le1$ and $W_3'\le\frac74$. The numerical estimates needed for this are verified with exact rational numbers. For $n\ge4$ the sharper bounds of Theorem~\ref{T} are not formalized. In Lean the inequality $B_n<1$ of Proposition~\ref{P2} is obtained from rational bounds for $5\le n\le21$ and analytically for $n\ge22$, and Lemma~\ref{LF} is used in the weaker form $1+2H_n/n$.
+\emph{In Lean.} The formal proof gives $W_n'\le2$ for every $n\ge2$, and also $W_2'\le1$ and $W_3'\le\frac74$. It rests entirely on Mathlib~\cite{Mathlib}. The numerical estimates needed for this are verified with exact rational numbers. For $n\ge4$ the sharper bounds of Theorem~\ref{T} are not formalized. In Lean the inequality $B_n<1$ of Proposition~\ref{P2} is obtained from rational bounds for $5\le n\le21$ and analytically for $n\ge22$, and Lemma~\ref{LF} is used in the weaker form $1+2H_n/n$.
 
 \begin{thebibliography}{99}\small
 \bibitem{T} D.~P. Tsvetkov, ``Sendov's second conjecture on the Whitney constants,'' version~1, Zenodo, Dec.~28, 2026, doi: 10.5281/zenodo.25723570.
@@ -511,6 +511,7 @@ Finally let $\frac14\le x_0\le\frac12$. In the scale of $[0,n]$ the point lies i
 \bibitem{So6} A.~Solyanik, ``All Whitney interpolation constants are bounded by $W_3'$ and $W_3'<9/7$,'' Zenodo, Dec.~29, 2026, doi: 10.5281/zenodo.25733665.
 \bibitem{W} H.~Whitney, ``On functions with bounded $n$th differences,'' \emph{J. Math. Pures Appl. (9)}, vol.~36, pp.~67--95, 1957.
 \bibitem{D} I.~G. Danilenko, ``On the Sendov problem on the Whitney interpolation constant,'' \emph{Ukr. Math. J.}, vol.~50, no.~5, pp.~831--833, 1998, doi: 10.1007/BF02514335.
+\bibitem{Mathlib} The mathlib Community, ``The Lean mathematical library,'' in \emph{Proc. 9th ACM SIGPLAN Int. Conf. Certified Programs and Proofs}, 2020, pp.~367--381, doi: 10.1145/3372885.3373824.
 \end{thebibliography}
 
 \end{document}

@@ -23,7 +23,8 @@ the integrals of `f` over the intervals `[(j-1)/n, j/n]`.
 Inequality (1.1) is `‖f - M_n[f]‖ ≤ ω_n(f)`. It was conjectured by Yu. V. Kryakin and proved by
 A. Solyanik ([doi:10.5281/zenodo.25723588](https://doi.org/10.5281/zenodo.25723588)). Its formal proof
 is taken from his library [whitney-lean](https://github.com/alexeysolyanik/whitney-lean), version
-0.2.0. Only the folder [`theorem2`](theorem2) uses this library.
+0.2.0, which is used only in the folder [`theorem2`](theorem2). The form of some auxiliary definitions
+and statements follows the same library.
 
 Theorem 3 of the paper, the asymptotics of `W'_n - 1`, is not formalized.
 
@@ -37,8 +38,6 @@ They are in [`Differences`](SendovSecond/Differences.lean),
 - `interp_degree` and `interp_eval`: the degree and the values of `L_n[f]`
 - `meanPoly_degree`, `meanPoly_cell` and `meanPoly_unique`: `M_n[f]` has the right degree and
   integrals and is the only such polynomial
-
-In the folder `theorem2` it is proved that the definitions agree with those of `whitney-lean`.
 
 ## How to check
 
@@ -73,8 +72,7 @@ cd theorem2
 lake env lean Audit.lean
 ```
 
-Here the library `whitney-lean` is built too, which takes half an hour or more and needs
-a computer with 16 GB of memory. The proofs use only the three standard axioms
+This takes half an hour or more and needs a computer with 16 GB of memory. The proofs use only the three standard axioms
 `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` and no `native_decide`.
 
 ## Structure
@@ -96,10 +94,6 @@ a computer with 16 GB of memory. The proofs use only the three standard axioms
 
 The proof follows the paper. For `n ≥ 4` some numerical estimates of Sections 4 and 5 are replaced
 by simpler ones, and the comments in the files say where.
-
-The first version of this project used `whitney-lean` for the auxiliary facts as well. They are now
-proved here, in the files `Differences`, `Products`, `Means` and `MeanInterpolation`. Some of these
-definitions and statements keep the form that they have in `whitney-lean`.
 
 The formal proof was written with the system Claude (Anthropic).
 

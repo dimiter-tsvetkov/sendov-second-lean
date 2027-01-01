@@ -46,6 +46,12 @@ your copy, enable the workflows, choose **Lean check** and press **Run workflow*
 that Lean has accepted the whole proof and that the statements and the axioms are exactly those in
 `audit-output.txt`. The results for this repository are in its own tab **Actions**.
 
+The notebook [`check_in_colab.ipynb`](check_in_colab.ipynb) does the same in Google Colab.
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dimiter-tsvetkov/sendov-second-lean/blob/main/check_in_colab.ipynb)
+
+Choose **Runtime → Run all** and leave the page open.
+
 ## Structure
 
 | Files | Content |

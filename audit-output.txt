@@ -1,0 +1,26 @@
+def Whitney.Second.interp : ℕ → (ℝ → ℝ) → Polynomial ℝ :=
+fun n f => (Lagrange.interpolate (Finset.range n) fun m => ↑m / (↑n - 1)) fun m => f (↑m / (↑n - 1))
+def Whitney.Second.IsInterpBound : ℕ → ENNReal → Prop :=
+fun n K =>
+  ∀ (f : ℝ → ℝ),
+    ContinuousOn f (Set.Icc 0 1) →
+      Whitney.supDist f (fun x => Polynomial.eval x (interp n f)) (Set.Icc 0 1) ≤ K * Whitney.modulus n f (Set.Icc 0 1)
+def Whitney.Second.WPrime : ℕ → ENNReal :=
+fun n => sInf {K | IsInterpBound n K}
+def Whitney.Second.IsDiffBound : ℕ → ENNReal → Prop :=
+fun n K =>
+  ∀ (f : ℝ → ℝ),
+    ContinuousOn f (Set.Icc 0 1) →
+      Whitney.supDist (fun x => Polynomial.eval x (interp n f))
+          (fun x => Polynomial.eval x (Whitney.Kryakin.meanPoly n f)) (Set.Icc 0 1) ≤
+        K * Whitney.modulus n f (Set.Icc 0 1)
+def Whitney.Second.Theorem1 : Prop :=
+∀ (n : ℕ), 2 ≤ n → IsLeast {K | IsDiffBound n K} 1
+def Whitney.Second.Theorem2 : Prop :=
+∀ (n : ℕ), 2 ≤ n → WPrime n ≤ 2
+theorem1 : Theorem1
+theorem2 : Theorem2
+sendov_second : ∀ (n : ℕ), 2 ≤ n → IsInterpBound n 2
+'Whitney.Second.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whitney.Second.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whitney.Second.sendov_second' depends on axioms: [propext, Classical.choice, Quot.sound]

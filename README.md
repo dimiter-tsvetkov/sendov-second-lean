@@ -1,5 +1,7 @@
 # Sendov's second conjecture on the Whitney constants in Lean 4
 
+[![Lean check](https://github.com/dimiter-tsvetkov/sendov-second-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/dimiter-tsvetkov/sendov-second-lean/actions/workflows/lean.yml)
+
 This project contains a formal proof in Lean 4 of the two main theorems of the paper
 
 D. P. Tsvetkov, *Sendov's second conjecture on the Whitney constants*,
@@ -36,6 +38,13 @@ The first command downloads the compiled Mathlib. The second one also builds the
 `whitney-lean` and takes an hour or more on two cores. The last one prints the definitions, the
 statements and the axioms, as in [`audit-output.txt`](audit-output.txt). The proof uses only the three standard axioms `propext`,
 `Classical.choice` and `Quot.sound`. There is no `sorry` and no `native_decide`.
+
+### Without installing anything
+
+GitHub can run the same check on its own servers. Fork this repository, open the tab **Actions** of
+your copy, enable the workflows, choose **Lean check** and press **Run workflow**. A green mark means
+that Lean has accepted the whole proof and that the statements and the axioms are exactly those in
+`audit-output.txt`. The results for this repository are in its own tab **Actions**.
 
 ## Structure
 
